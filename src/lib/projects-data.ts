@@ -288,6 +288,8 @@ const entries: ProjectEntry[] = [
     tags: ["Swift", "SwiftUI", "Core Audio", "Real-time Audio"],
     description:
       "A menu-bar app that gives every Mac app its own volume slider and mute, from 0 to 150%, built on Core Audio process taps with no virtual audio driver.",
+    heroImage: "/media/aeolus-panel.png",
+    heroAlt: "Aeolus menu-bar panel: master volume, output devices, the Keep Mac Microphone switch, and per-app sliders for Chrome at 135%, QuickTime muted and Spotify at 72%",
     overview:
       "macOS has one volume for everything. Aeolus adds a slider for each app that's playing audio, so a video call, music and a game can each sit at their own level, plus a master slider for the output device.",
     challenge: [
@@ -312,6 +314,7 @@ const entries: ProjectEntry[] = [
       "A volume slider and mute for every app playing audio.",
       "No virtual audio driver, using macOS 14.2+ process taps.",
       "Real-time renderer with smooth gain ramps, clipping and zero allocations, all tested.",
+      "Output device picker and master volume in the same menu.",
       "Remembers each app's level; handles device changes.",
       "Keeps Bluetooth headsets from taking over the microphone."
     ]
