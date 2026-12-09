@@ -9,13 +9,13 @@ interface Props {
 const { links } = Astro.props
 ---
 
-<div class="raven">
+<main class="raven">
   <canvas id="raven-canvas" aria-hidden="true"></canvas>
   <h1 class="raven-sr">Samuel Swedberg</h1>
   <nav id="raven-nav" aria-label="Portfolio">
     {links.map((l) => <a class="raven-hit" href={l.href}>{l.label}</a>)}
   </nav>
-</div>
+</main>
 
 <script src="../scripts/raven-hero.js"></script>
 
