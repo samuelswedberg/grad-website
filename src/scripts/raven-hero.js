@@ -52,7 +52,7 @@ void main(){
 }`;
 const SHOW=`#version 300 es
 precision highp float;precision highp int;
-uniform sampler2D cells,glow,atlas,atlas2,labels,mist;uniform ivec2 cellPx,grid;uniform float time;
+uniform sampler2D cells,glow,atlas,atlas2,labels,mist;uniform ivec2 cellPx,grid;uniform float time,nameTone;
 out vec4 o;${NOISE}
 const vec3 BG=vec3(.039,.043,.058);
 vec3 auroraCol(float yt){return mix(vec3(.30,.72,.52),vec3(.52,.38,.80),smoothstep(.16,.03,yt));}
@@ -74,7 +74,7 @@ void main(){
   }else if(code>0){                           // the name: solid letters, a dark tone behind everything
     ch=code;
     if(style==6){large=big>0;col=vec3(.40,.35,.52)*(1.-.45*clamp(m.r,0.,1.));}
-    else col=vec3(.25,.24,.32)*(.75+.35*lab.a)*(1.-.45*clamp(m.r,0.,1.));
+    else col=vec3(.25,.24,.32)*nameTone*(.75+.35*lab.a)*(1.-.45*clamp(m.r,0.,1.));
   }else{                                      // mist drawn in characters, plus a few stars
     // mist as scattered particles: thicker mist = more of them, and heavier characters
     vec2 cj=vec2(cell);float d=m.r,keep=smoothstep(.1,.6,d);
@@ -149,6 +149,8 @@ const NAME_RUNES=[['s','a','m','u','e','l'],['s','w','e','d','b','e','r','g']];
 
 // ---------- layout ----------
 let W,H,cssW,cssH,dpr,cw,ch,cols,rows,labels,narrow,entries=[],active=null;
+// on a phone the screen is stacked: name, the ravens' sky (rows zone[0]..zone[1]), nav
+let zone=[0,0];
 let Z,CH,CR,CG,CB,ID,CH2,CR2,CG2,CB2,GA,GB2,PX,PY,cellData,glowData;
 function put(c,r,code,style,a){if(c<0||r<0||c>=cols||r>=rows)return;const k=((rows-1-r)*cols+c)*4;labels[k]=code;labels[k+1]=style;labels[k+3]=a||0;}
 // nav text is double size: each character covers a 2x2 block of cells, still on the one grid
@@ -173,12 +175,15 @@ function buildName(){
   g.font=font(100);
   const widest=Math.max(...lines.map(l=>g.measureText(l).width));
   const m=narrow?2:Math.max(4,Math.round(cols*.04));
-  const px=Math.min(100*((narrow?cols-2*m:cols*.42)*cssW)/widest,rows*cssH*(narrow?.11:.14));
-  g.font=font(px);const asc=g.measureText('S').actualBoundingBoxAscent||px*.72,lh=asc*1.32;
+  // a phone is too narrow for the letters to get enough rows to read, so there they are drawn
+  // tall and condensed (stretched vertically), which suits the ASCII look anyway
+  const tall=narrow?1.8:1;
+  const px=Math.min(100*((narrow?cols-2*m:cols*.42)*cssW)/widest,rows*cssH*(narrow?.13/tall:.14));
+  g.font=font(px);const asc0=g.measureText('S').actualBoundingBoxAscent||px*.72,asc=asc0*tall,lh=asc*(narrow?1.22:1.32);
   const S=2,wCss=Math.ceil(widest*px/100)+4,hCss=Math.ceil(lh*(lines.length-1)+asc)+4;
   cv.width=Math.ceil(wCss*S);cv.height=Math.ceil(hCss*S);
-  g.scale(S,S);g.font=font(px);g.fillStyle='#fff';g.textBaseline='alphabetic';
-  lines.forEach((l,i)=>g.fillText(l,0,2+asc+i*lh));
+  g.scale(S,S*tall);g.font=font(px);g.fillStyle='#fff';g.textBaseline='alphabetic';
+  lines.forEach((l,i)=>g.fillText(l,0,(2+asc+i*lh)/tall));
   const img=g.getImageData(0,0,cv.width,cv.height).data;
   const nc=Math.ceil(wCss/cssW),nr=Math.ceil(hCss/cssH),r0=narrow?2:Math.max(2,Math.round(rows*.06));
   for(let cy=0;cy<nr;cy++)for(let cx=0;cx<nc;cx++){
@@ -200,10 +205,19 @@ function layout(){
    NAME_RUNES.forEach((word,wi)=>{if(wi){textBig(c,r,':',6);c+=3;}
      for(const k of word){const code=rune(k);for(let sy=0;sy<2;sy++)for(let sx=0;sx<2;sx++)put(c+sx,r+sy,code,6,1+sx+2*sy);c+=3;}
      c+=1;});}
-  const navW=2*19,navCol=narrow?m:cols-m-navW, navRow=narrow?Math.round(rows*.66):Math.round(rows*.5)-6;
-  textBig(navCol,navRow-4,'// INDEX',2,true);
+  // phones: the nav sits low on the right, with rows tall enough to tap (5 cells, about 44px)
+  const step=narrow?5:3;
+  const navW=narrow?10+2*Math.max(...LINKS.map(l=>l.label.length)):2*19;
+  let navCol=cols-m-navW,navRow=Math.round(rows*.5)-6;
+  if(narrow){
+    navCol=Math.max(m,cols-Math.max(m,Math.round(24/cssW))-navW);   // ~24px clear of the right edge
+    const top=NAME_POS[1]+3;
+    navRow=Math.max(top+20,rows-Math.round(rows*.07)-(LINKS.length-1)*step-2);
+    zone=[top,navRow-6];
+  }
+  textBig(navCol,navRow-(narrow?6:4),'// INDEX',2,true);
   LINKS.forEach((l,i)=>{
-    const r=navRow+i*3,on=active===i;
+    const r=navRow+i*step,on=active===i;
     textBig(navCol,r,'0'+(i+1),on?3:2,true);
     if(on)textBig(navCol+6,r,'>',3,true);
     textBig(navCol+10,r,l.label,on?3:i===1?3:i===3?5:1,true);
@@ -221,7 +235,8 @@ function layout(){
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)labels[((rows-1-r)*cols+c)*4+2]=Math.round(halo[r*cols+c]*255);
   gl.bindTexture(gl.TEXTURE_2D,labelTex);
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,cols,rows,0,gl.RGBA,gl.UNSIGNED_BYTE,labels);
-  entries.forEach((e,i)=>Object.assign(anchors[i].style,{left:e.col*cssW+'px',top:e.row*cssH+'px',width:e.len*cssW+'px',height:2*cssH+'px'}));
+  const pad=(step-2)/2;   // stretch each hit area over the gap around its row
+  entries.forEach((e,i)=>Object.assign(anchors[i].style,{left:e.col*cssW+'px',top:(e.row-pad)*cssH+'px',width:(narrow?cols-e.col:e.len)*cssW+'px',height:step*cssH+'px'}));
 }
 function resize(){
   W=innerWidth;H=innerHeight;narrow=W<760;dpr=Math.min(devicePixelRatio||1,3);
@@ -469,12 +484,14 @@ function drawBird(){
 let center=null;
 function flight(t,dt){
   const aspect=cols*cssW/(rows*cssH),halfH=7*TANF,halfW=halfH*aspect;
-  const S=narrow?halfW/1.9:Math.min(1.15,halfW/4.1);
-  let goal=narrow?[0,halfH*.12,0]:[-halfW*.12,-.45,0];
+  const rowY=r=>(1-(r+.5)*cssH/H*2)*halfH;      // screen row -> world height, near the orbit plane
+  const zoneH=narrow?rowY(zone[0])-rowY(zone[1]):0;
+  const S=narrow?Math.min(halfW/2.5,zoneH/1.5):Math.min(1.15,halfW/4.1);
+  let goal=narrow?[0,rowY((zone[0]+zone[1])/2)-.15*S,0]:[-halfW*.12,-.45,0];
   if(active!==null){
     const e=entries[active];
-    const lx=((e.col*cssW)/W*2-1)*halfW,ly=(1-(e.row+.5)*cssH/H*2)*halfH;
-    goal=narrow?[goal[0],goal[1]*.5+ly*.5,0]:[goal[0]*.4+(lx-2.2)*.6,goal[1]*.4+ly*.6,0];
+    const lx=((e.col*cssW)/W*2-1)*halfW,ly=rowY(e.row);
+    goal=narrow?[goal[0],goal[1]*.75+ly*.25,0]:[goal[0]*.4+(lx-2.2)*.6,goal[1]*.4+ly*.6,0];
   }
   if(!center||dt===0)center=goal.slice();
   else center=center.map((v,i)=>v+(goal[i]-v)*(1-Math.exp(-dt*2.5)));
@@ -581,7 +598,7 @@ function render(dt){
   gl.viewport(0,0,canvas.width,canvas.height);
   gl.useProgram(show.p);const v=show.u;
   [[cellTex,'cells'],[glowTex,'glow'],[atlasTex,'atlas'],[atlas2Tex,'atlas2'],[labelTex,'labels'],[mistTex,'mist']].forEach(([t,nm],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(v[nm],i);});
-  gl.uniform2i(v.cellPx,cw,ch);gl.uniform2i(v.grid,cols,rows);gl.uniform1f(v.time,time);
+  gl.uniform2i(v.cellPx,cw,ch);gl.uniform2i(v.grid,cols,rows);gl.uniform1f(v.time,time);gl.uniform1f(v.nameTone,narrow?1.9:1);
   gl.drawArrays(gl.TRIANGLES,0,3);
   cost=cost*.9+(performance.now()-t0)*.1;
 }

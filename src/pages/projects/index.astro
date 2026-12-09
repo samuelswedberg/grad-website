@@ -288,13 +288,73 @@ const RULE = "─".repeat(240)
   }
 
   @media (max-width: 760px) {
+    .pj-hero {
+      margin-bottom: 40px;
+    }
+    .pj-lede {
+      margin-top: 22px;
+      font-size: 15px;
+    }
     .pj-item {
       grid-template-columns: 1fr;
-      gap: 20px;
-      padding: 28px 0 36px;
+      gap: 14px;
+      padding: 24px 0 32px;
     }
-    .pj-body {
-      padding-left: 3.2em;
+    .pj-flag {
+      margin: 0 0 -6px;
+    }
+    /* one column, flush left: "01 · 2026" on a small line, then the title across the full width */
+    .pj-head {
+      grid-template-columns: auto 1fr;
+      column-gap: 0;
+    }
+    .pj-num {
+      grid-row: 1;
+    }
+    .pj-num::after {
+      content: " · ";
+      color: var(--sky-faint);
+      white-space: pre;
+    }
+    .pj-mark {
+      display: none;
+    }
+    .pj-year {
+      grid-row: 1;
+      grid-column: 2;
+      margin-top: 0;
+    }
+    .pj-name {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      margin-top: 4px;
+      font-size: clamp(22px, 6.4vw, 30px);
+    }
+    .pj-sub {
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .pj-tags {
+      margin-top: 16px;
+    }
+    .pj-open {
+      margin-top: 18px;
+    }
+  }
+
+  /* touch screens have no hover: show the way in, and answer a tap */
+  @media (hover: none) {
+    .pj-open {
+      color: var(--sky-violet);
+    }
+    .pj-featured .pj-open {
+      color: var(--gold);
+    }
+    .pj-item:active .pj-name {
+      text-shadow: 0 0 24px rgba(168, 146, 236, 0.55);
+    }
+    .pj-featured .pj-item:active .pj-name {
+      text-shadow: 0 0 34px rgba(226, 185, 85, 0.6);
     }
   }
 </style>
