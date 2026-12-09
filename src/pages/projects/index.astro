@@ -1,71 +1,275 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro"
-import ProjectsNav from "../../components/ProjectsNav.astro"
+import SkyPage from "../../components/SkyPage.astro"
+import RuneText from "../../components/RuneText.astro"
 import { projects } from "@/lib/projects-data"
-import { cn } from "@/lib/utils"
-import styles from "@/styles/projects.module.css"
+import { siteLinks } from "@/lib/site-data"
+
+const RULE = "─".repeat(240)
 ---
 
-<BaseLayout title="Projects | Samuel Swedberg" description="Selected engineering work across simulation, software, and product development." immersive>
-  <div class={styles.page} style="font-family: 'Inter', sans-serif;">
-    <ProjectsNav currentPath={Astro.url.pathname} />
+<BaseLayout
+  title="Projects | Samuel Swedberg"
+  description="Selected engineering work across simulation, software, and product development."
+  bare
+>
+  <SkyPage current="projects">
+    <header class="pj-hero">
+      <p class="pj-kicker" data-reveal style="--i:2"><span data-decode>// 01 · projects</span></p>
+      <h1 class="pj-title" data-reveal style="--i:2"><span data-decode>Projects</span></h1>
+      <div class="pj-title-runes" data-reveal style="--i:3"><RuneText text="projects" /></div>
+      <p class="pj-lede" data-reveal style="--i:4">
+        Minimizing the friction between a brilliant idea and its physical realization. A collection of
+        engineering challenges solved.
+      </p>
+    </header>
 
-    <main class={styles.main}>
-      <div class={styles.revealText}>
-        <header class={styles.hero}>
-          <h1 class={cn(styles.fontDisplay, styles.heroTitle)}>
-            Selected <br />
-            <span class={styles.heroAccent}>Works</span>
-          </h1>
-
-          <div class="flex flex-col gap-8 md:flex-row md:items-end">
-            <div class="md:w-1/2">
-              <p class={styles.heroCopy}>
-                Minimizing the friction between a brilliant idea and its physical realization. A
-                collection of engineering challenges solved.
-              </p>
+    <ol class="pj-list">
+      {projects.map((project, i) => (
+        <li data-reveal style={`--i:${5 + i}`}>
+          <div class="pj-rule" aria-hidden="true">{RULE}</div>
+          <a class="pj-item" href={`/projects/${project.id}`}>
+            <div class="pj-head">
+              <span class="pj-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <span class="pj-mark" aria-hidden="true">&gt;</span>
+              <h2 class="pj-name"><span data-decode>{project.title}</span></h2>
+              <span class="pj-year">{project.year}</span>
             </div>
-          </div>
-        </header>
+            <div class="pj-body">
+              <p class="pj-sub">
+                {project.subtitle}
+                <span class="pj-sep" aria-hidden="true">·</span>
+                {project.role}
+              </p>
+              <p class="pj-desc">{project.description}</p>
+              <ul class="pj-tags" aria-label="Built with">
+                {project.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+              <span class="pj-open" aria-hidden="true">
+                open <span class="pj-arrow">--&gt;</span>
+              </span>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ol>
 
-        <section class="flex flex-col">
-          {projects.map((project, index) => (
-            <article class={styles.projectCard}>
-              <a
-                href={`/projects/${project.id}`}
-                class="group relative block w-full text-left"
-              >
-                <div class="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-baseline">
-                  <div class="md:w-2/5">
-                    <span class={styles.projectCardIndex}>
-                      {String(index + 1).padStart(2, "0")} {project.subtitle}
-                    </span>
-                    <h2 class={cn(styles.fontDisplay, styles.projectTitle)}>{project.title}</h2>
-                  </div>
-
-                  <div class="md:w-2/5">
-                    <p class={styles.projectDescription}>{project.description}</p>
-                    <div class="mt-6 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <span class={styles.tag}>{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div class="self-start text-right md:w-[10%] md:self-auto">
-                    <span class={cn(styles.metaMono, "text-sm text-gray-500")}>{project.year}</span>
-                  </div>
-                </div>
-              </a>
-            </article>
-          ))}
-
-          <div class={styles.listFooter}>
-            <span>2026</span>
-            <span>S. Swedberg</span>
-          </div>
-        </section>
+    <footer class="pj-foot" data-reveal style={`--i:${5 + projects.length}`}>
+      <div class="pj-rule" aria-hidden="true">{RULE}</div>
+      <div class="pj-foot-row">
+        <span>© 2026 · S. Swedberg</span>
+        <span class="pj-foot-links">
+          <a href={siteLinks.github} target="_blank" rel="noreferrer">github</a>
+          <a href={siteLinks.linkedin} target="_blank" rel="noreferrer">linkedin</a>
+          <a href={siteLinks.email}>email</a>
+        </span>
       </div>
-    </main>
-  </div>
+    </footer>
+  </SkyPage>
 </BaseLayout>
+
+<style>
+  .pj-hero {
+    max-width: 760px;
+    margin-bottom: 72px;
+  }
+  .pj-kicker {
+    margin: 0 0 14px;
+    color: var(--sky-dim);
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .pj-title {
+    margin: 0;
+    color: var(--sky-ink);
+    font-size: clamp(44px, 9vw, 112px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-shadow: 0 0 40px rgba(168, 146, 236, 0.25);
+  }
+  .pj-title-runes {
+    font-size: clamp(18px, 2.6vw, 30px);
+    margin-top: 20px;
+    color: var(--sky-violet-dim);
+  }
+  .pj-lede {
+    margin: 32px 0 0;
+    max-width: 58ch;
+    font-size: 16px;
+  }
+
+  .pj-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pj-rule {
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--sky-faint);
+    font-size: 12px;
+    line-height: 1;
+    user-select: none;
+    transition: color 0.3s;
+  }
+  .pj-list > li:hover .pj-rule,
+  .pj-list > li:focus-within .pj-rule {
+    color: var(--sky-violet-dim);
+  }
+  .pj-item {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 32px 48px;
+    padding: 36px 0 48px;
+    color: inherit;
+  }
+  .pj-item:focus-visible {
+    outline: none;
+  }
+  .pj-head {
+    display: grid;
+    grid-template-columns: 3.2em 1.4em 1fr;
+    align-items: baseline;
+  }
+  .pj-num {
+    color: var(--sky-faint);
+    font-size: 13px;
+    transition: color 0.25s;
+  }
+  .pj-mark {
+    color: var(--sky-violet);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity 0.25s,
+      transform 0.25s;
+  }
+  .pj-name {
+    margin: 0;
+    color: var(--sky-ink);
+    font-size: clamp(24px, 3.2vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    transition: text-shadow 0.3s;
+  }
+  .pj-year {
+    grid-column: 3;
+    margin-top: 10px;
+    color: var(--sky-dim);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+  }
+  .pj-sub {
+    margin: 0 0 14px;
+    color: var(--sky-dim);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pj-sep {
+    margin: 0 0.5em;
+    color: var(--sky-faint);
+  }
+  .pj-desc {
+    margin: 0;
+  }
+  .pj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    color: var(--sky-green);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    opacity: 0.75;
+  }
+  .pj-tags li::before {
+    content: "[ ";
+    color: var(--sky-faint);
+  }
+  .pj-tags li::after {
+    content: " ]";
+    color: var(--sky-faint);
+  }
+  .pj-open {
+    display: inline-block;
+    margin-top: 24px;
+    color: var(--sky-dim);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .pj-arrow {
+    display: inline-block;
+    transition: transform 0.25s;
+  }
+
+  .pj-item:hover .pj-mark,
+  .pj-item:focus-visible .pj-mark {
+    opacity: 1;
+    transform: none;
+  }
+  .pj-item:hover .pj-num,
+  .pj-item:focus-visible .pj-num {
+    color: var(--sky-violet);
+  }
+  .pj-item:hover .pj-name,
+  .pj-item:focus-visible .pj-name {
+    text-shadow: 0 0 24px rgba(168, 146, 236, 0.55);
+  }
+  .pj-item:hover .pj-open,
+  .pj-item:focus-visible .pj-open {
+    color: var(--sky-violet);
+  }
+  .pj-item:hover .pj-arrow,
+  .pj-item:focus-visible .pj-arrow {
+    transform: translateX(6px);
+  }
+
+  .pj-foot {
+    margin-top: 8px;
+    color: var(--sky-dim);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .pj-foot-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+  }
+  .pj-foot-links {
+    display: flex;
+    gap: 20px;
+  }
+  .pj-foot a {
+    color: var(--sky-dim);
+    transition: color 0.2s;
+  }
+  .pj-foot a:hover,
+  .pj-foot a:focus-visible {
+    color: var(--sky-violet);
+  }
+
+  @media (max-width: 760px) {
+    .pj-item {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 28px 0 36px;
+    }
+    .pj-body {
+      padding-left: 3.2em;
+    }
+  }
+</style>

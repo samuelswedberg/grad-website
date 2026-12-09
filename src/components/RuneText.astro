@@ -1,0 +1,63 @@
+---
+// A word or phrase written in Elder Futhark, drawn as SVG strokes (no rune font needed).
+// Words are separated by the Norse two-dot divider. Decorative: hidden from screen readers.
+import { RUNES, toRunes } from "@/lib/runes.js"
+
+interface Props {
+  text: string
+  class?: string
+}
+
+const { text, class: className } = Astro.props
+const words = toRunes(text)
+
+const GAP = 0.32 // space between runes, in rune heights
+const RUNE_W = 0.62
+const lines: string[] = []
+const dots: [number, number][] = []
+let x = 0
+words.forEach((word, wi) => {
+  if (wi) {
+    x += GAP * 0.6
+    dots.push([x, 0.32], [x, 0.68])
+    x += GAP * 1.6
+  }
+  for (const key of word) {
+    for (const [a, b, c, d] of RUNES[key as keyof typeof RUNES]) {
+      lines.push(`M${(x + a * RUNE_W).toFixed(3)} ${b}L${(x + c * RUNE_W).toFixed(3)} ${d}`)
+    }
+    x += RUNE_W + GAP
+  }
+})
+const width = Math.max(0, x - GAP)
+---
+
+<svg
+  class:list={["rune-text", className]}
+  viewBox={`-0.1 -0.1 ${(width + 0.2).toFixed(3)} 1.2`}
+  style={`aspect-ratio: ${(width + 0.2).toFixed(3)} / 1.2`}
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d={lines.join("")} />
+  {dots.map(([cx, cy]) => <circle cx={cx} cy={cy} r="0.06" />)}
+</svg>
+
+<style>
+  .rune-text {
+    display: block;
+    height: 1em;
+    width: auto;
+    overflow: visible;
+  }
+  .rune-text path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 0.1;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .rune-text circle {
+    fill: currentColor;
+  }
+</style>

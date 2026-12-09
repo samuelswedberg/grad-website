@@ -1,5 +1,6 @@
 // Landing page: Odin's ravens drawn as ASCII on a WebGL2 grid (ported from the v9 mockup).
 // ?t=SECONDS freezes the flight at that moment; ?a=SECONDS freezes the intro.
+import { RUNES } from "../lib/runes.js"
 (()=>{
 // The links are rendered by the page (so they work without JavaScript); the canvas draws them
 // and these anchors sit invisibly on top to take clicks, focus and screen readers.
@@ -135,32 +136,7 @@ gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
 // ---------- Elder Futhark runes ----------
 // Each rune is straight strokes in a unit box (x right, y down). They're drawn into the glyph
 // atlas after the 95 ASCII characters, as codes 127..150, so every device shows them.
-const RUNES={
-  f:[[.3,0,.3,1],[.3,.3,.75,.08],[.3,.58,.75,.36]],                 // ᚠ fehu
-  u:[[.25,1,.25,0],[.25,0,.75,.38],[.75,.38,.75,1]],                // ᚢ uruz
-  th:[[.3,0,.3,1],[.3,.25,.72,.5],[.72,.5,.3,.75]],                 // ᚦ thurisaz
-  a:[[.3,0,.3,1],[.3,.05,.72,.3],[.3,.33,.72,.58]],                 // ᚨ ansuz
-  r:[[.3,0,.3,1],[.3,0,.72,.25],[.72,.25,.3,.5],[.3,.5,.72,1]],     // ᚱ raido
-  k:[[.7,.2,.3,.5],[.3,.5,.7,.8]],                                  // ᚲ kaunan
-  g:[[.2,.05,.8,.95],[.8,.05,.2,.95]],                              // ᚷ gebo
-  w:[[.3,0,.3,1],[.3,0,.72,.25],[.72,.25,.3,.5]],                   // ᚹ wunjo
-  h:[[.25,0,.25,1],[.75,0,.75,1],[.25,.3,.75,.62]],                 // ᚺ hagalaz
-  n:[[.5,0,.5,1],[.25,.35,.75,.62]],                                // ᚾ naudiz
-  i:[[.5,0,.5,1]],                                                  // ᛁ isaz
-  j:[[.45,.1,.18,.35],[.18,.35,.45,.6],[.55,.4,.82,.65],[.82,.65,.55,.9]], // ᛃ jera
-  ei:[[.5,0,.5,1],[.5,0,.78,.2],[.5,1,.22,.8]],                     // ᛇ eihwaz
-  p:[[.3,0,.3,1],[.3,.05,.62,.3],[.62,.3,.8,.1],[.3,.95,.62,.7],[.62,.7,.8,.9]], // ᛈ perth
-  z:[[.5,0,.5,1],[.5,.42,.2,.08],[.5,.42,.8,.08]],                  // ᛉ algiz
-  s:[[.68,0,.3,.38],[.3,.38,.7,.62],[.7,.62,.32,1]],                // ᛊ sowilo
-  t:[[.5,0,.5,1],[.5,0,.2,.3],[.5,0,.8,.3]],                        // ᛏ tiwaz
-  b:[[.3,0,.3,1],[.3,0,.7,.25],[.7,.25,.3,.5],[.3,.5,.7,.75],[.7,.75,.3,1]], // ᛒ berkanan
-  e:[[.22,0,.22,1],[.78,0,.78,1],[.22,0,.5,.3],[.5,.3,.78,0]],      // ᛖ ehwaz
-  m:[[.22,0,.22,1],[.78,0,.78,1],[.22,0,.78,.45],[.78,0,.22,.45]],  // ᛗ mannaz
-  l:[[.35,0,.35,1],[.35,0,.72,.3]],                                 // ᛚ laguz
-  ng:[[.5,.2,.8,.5],[.8,.5,.5,.8],[.5,.8,.2,.5],[.2,.5,.5,.2]],     // ᛜ ingwaz
-  d:[[.2,0,.2,1],[.8,0,.8,1],[.2,0,.8,1],[.8,0,.2,1]],              // ᛞ dagaz
-  o:[[.5,0,.8,.35],[.8,.35,.2,1],[.5,0,.2,.35],[.2,.35,.8,1]],      // ᛟ othala
-};
+// RUNES (Elder Futhark stroke shapes) come from src/lib/runes.js, shared with the other pages
 const RUNE_KEYS=Object.keys(RUNES),RUNE0=127,ATL=95+RUNE_KEYS.length;
 const rune=k=>RUNE0+RUNE_KEYS.indexOf(k);
 function drawRunes(g,w,h){
