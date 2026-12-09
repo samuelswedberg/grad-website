@@ -71,44 +71,45 @@ const entries: ProjectEntry[] = [
       "30-second setup, zero install, works on any screen."
     ]
   },
-  // {
-  //   id: "forge",
-  //   title: "Forge",
-  //   subtitle: "Indoor cycling race simulator",
-  //   year: "2026",
-  //   role: "Founder",
-  //   tags: ["Rust", "Tauri", "Bluetooth LE", "TypeScript"],
-  //   description:
-  //     "Sim racing for cycling. An indoor race simulator with a broadcast telemetry UI, AI opponents with dynamic race strategy, and a one-time purchase model in a market built on subscriptions.",
-  //   overview:
-  //     "The last cycling app you'll ever buy. Forge is an indoor cycling race simulator that replaces the 3D virtual world with a broadcast-style race telemetry interface — lightweight, data-dense, and built for cyclists who care more about the competition than the scenery.",
-  //   challenge: [
-  //     "3D virtual worlds don't drive engagement — riders in every major cycling app watch Netflix on a second screen. The visuals aren't the hook. The competition is. But no app has fully committed to that premise: building a sim racing experience for cycling where the physics, the opponents, and the data are the product.",
-  //     "The market is also broken by economics. Every serious tool charges $18–20 per month indefinitely — whether you race online or not, whether you use the social features or not, whether you even ride that month or not. The result is that cyclists either overpay for features they don't use, or churn off entirely. There was no product that charged you only for what you actually needed."
-  //   ],
-  //   solution: [
-  //     "Forge's core is a physics-accurate race simulation engine written in Rust, running entirely locally with no server dependency. Races support 50–200 AI opponents, each with distinct personality profiles — attackers, climbers, wheel-suckers — that make strategic decisions in real time: surges, drafts, and late-race attacks.",
-  //     "The interface is a broadcast-style race telemetry overlay, not a 3D world. Power, cadence, gap to front, sector splits, and live positional data are all surfaced in a high-contrast, low-latency UI built with Tauri. The app connects to any FTMS-enabled smart trainer over Bluetooth LE, reading power and cadence while broadcasting resistance targets in real time.",
-  //     "Multiplayer supports up to 200 riders with proximity culling and group summarization to keep the simulation tractable. AI backfill ensures races always feel full — even at 3 AM or during early growth. Online infrastructure has real costs, so multiplayer and live AI matchmaking are gated behind Forge Pro, an optional subscription. If you never want to race online, you never pay monthly — full offline racing is yours with a single purchase, forever."
-  //   ],
-  //   outcome: [
-  //     "Currently in active development. The simulation engine, BLE trainer integration, and telemetry UI are the current focus before expanding to multiplayer infrastructure.",
-  //     "The model is built around paying for what you use. The core app is a one-time purchase — full offline racing, AI opponents, and all local features included. Forge Pro is an optional subscription that unlocks online multiplayer and live AI matchmaking, the only features that require running infrastructure. Unlike every competitor, if you don't want online racing, you don't pay monthly. Ever."
-  //   ],
-  //   cta: {
-  //     label: "rideforge.app",
-  //     href: "https://rideforge.app",
-  //     description: "Currently in development — follow along."
-  //   },
-  //   bullets: [
-  //     "AI opponents with dynamic race strategy — surges, attacks, drafting — not pace bots.",
-  //     "Broadcast-style race telemetry UI: data-dense, GPU-free, visually striking.",
-  //     "Full offline racing with one-time purchase — no subscription required.",
-  //     "Forge Pro optional subscription for online multiplayer and live AI matchmaking only.",
-  //     "Multiplayer with AI backfill so races always feel full.",
-  //     "Pay for what you use — offline racing is one-time, online is opt-in."
-  //   ]
-  // },
+  {
+    id: "forge",
+    title: "Forge",
+    subtitle: "Indoor cycling trainer app, my first Rust project",
+    year: "2026",
+    role: "Creator",
+    tags: ["Rust", "Tokio", "Bluetooth LE", "Axum", "SQLite", "Next.js"],
+    description:
+      "A self-hosted replacement for Zwift that I built to learn Rust: it connects to a smart trainer and heart-rate strap over Bluetooth, runs structured workouts in ERG mode, shows live power and analytics, and saves every ride.",
+    overview:
+      "I ride indoors all winter, and I wanted a trainer app that I owned instead of another monthly subscription. Forge was also my excuse to learn Rust properly: a real project with Bluetooth hardware, async networking, a database and a web UI, built from scratch.",
+    challenge: [
+      "Talking to a smart trainer means speaking Bluetooth FTMS directly: discovering devices, taking control of the trainer, sending power targets and decoding the data it streams back, all without dropping a sample mid-workout.",
+      "As a first Rust project it also meant learning ownership, async with Tokio and how to split a program into crates, while keeping the pieces testable without a trainer plugged in."
+    ],
+    solution: [
+      "The backend is a Rust workspace split into focused crates: Bluetooth (FTMS trainer and heart-rate clients on btleplug), workouts (parses Zwift-format .zwo files into second-by-second ERG targets), analytics (normalized power, TSS, Coggan power zones and zone distribution) and FIT export so rides upload to Strava and other platforms.",
+      "An Axum server ties them together, saves rides in SQLite and streams live telemetry over WebSockets to a Next.js dashboard with ride control, workout library, history and device management.",
+      "A mock trainer crate implements the same traits as the real Bluetooth clients, so the whole stack can be developed and tested at a desk with no hardware, and each crate has its own unit tests."
+    ],
+    outcome: [
+      "It works end to end: I can pair my trainer and heart-rate strap, ride a structured workout in ERG mode, watch live power and zones, and export the ride as a FIT file.",
+      "I've since stopped developing it as a product, but it's where I learned Rust, and that carried straight into Ferric."
+    ],
+    metrics: [
+      { value: "Rust", label: "First Rust project" },
+      { value: "6", label: "Workspace crates" },
+      { value: "BLE FTMS", label: "Trainer control" },
+      { value: ".zwo → .fit", label: "Workouts in, rides out" }
+    ],
+    bullets: [
+      "Controls smart trainers over Bluetooth FTMS, with heart rate from a chest strap.",
+      "Runs Zwift-format structured workouts in ERG mode.",
+      "Live normalized power, TSS and Coggan power zones.",
+      "Saves rides to SQLite and exports FIT files for Strava.",
+      "Mock trainer for hardware-free development and testing.",
+      "Next.js dashboard fed live over WebSockets."
+    ]
+  },
   {
     id: simRacingProject.slug,
     featured: true,
@@ -318,7 +319,7 @@ const entries: ProjectEntry[] = [
 ]
 
 // The order the projects list shows them in (and the "next project" chain follows).
-const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "goodevening"]
+const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "forge", "goodevening"]
 export const projects: ProjectEntry[] = ORDER.map((id) => entries.find((p) => p.id === id)!).filter(Boolean)
 
 export const sectionLinks = [
