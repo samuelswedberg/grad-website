@@ -151,29 +151,28 @@ const entries: ProjectEntry[] = [
     subtitle: "IRONMAN 70.3 Wisconsin keepsake",
     year: "2026",
     role: "Designer & Builder",
-    tags: ["Python", "Blender", "GIS / GPX", "CAD", "3D Printing", "Print Design"],
+    tags: ["Python", "Blender", "GIS / GPX", "3D Printing", "Print Design"],
     description:
-      "A shadow box for my first IRONMAN 70.3: a print-ready poster generated from my race data, 3D-printed terrain tiles of the swim, bike and run courses, and printed jigs that hold every piece in place.",
+      "A shadow box for my first IRONMAN 70.3: a print-ready poster generated from my own race data, with 3D-printed terrain tiles of the swim, bike and run courses. Now building a second for a friend's 100-mile ultramarathon.",
     heroImage: "/media/shadowbox-poster.jpg",
     heroAlt: "IRONMAN 70.3 Wisconsin shadow box poster with finish time, splits and course map",
     overview:
       "After finishing IRONMAN 70.3 Wisconsin I wanted something better on the wall than a medal on a hook. The shadow box combines a custom poster built from my own race data, physical course tiles with real terrain, and a medal mount, all designed to fit together precisely in one frame.",
     challenge: [
       "Off-the-shelf race posters are generic templates. I wanted the real course, the real splits and the real conditions, laid out like a finished product rather than a scrapbook.",
-      "The physical parts had to line up with the print to within a millimetre. Tiles, medal and photo all sit in cut-outs on the poster, and anything off by a few millimetres would show immediately behind glass."
+      "The print and the physical parts had to be designed together. Tiles, medal and photo all sit in marked spots on the poster, so sizes and positions had to match to the millimetre or it would show behind glass."
     ],
     solution: [
       "The poster is generated from the race GPX files and OpenStreetMap data: the course is drawn over the real roads and water around Madison, with an elevation profile, pace and distance for each leg. It is laid out at 11 × 17 in with print bleed and exported at 300 dpi.",
-      "The course tiles come from a Blender Python pipeline I wrote. It takes each leg's GPX track, pulls free elevation tiles and OpenStreetMap water and roads, and builds a 100 mm square tile in three printable parts: a water base, land with real terrain relief, and the route raised in gold on top. Each part prints in its own filament.",
-      "To place everything, I modelled four jigs in CAD against a scan of the poster: one for the medal and one for each leg's tile. Dovetail tabs lock them together so the whole layout registers off a single edge."
+      "The course tiles come from a Blender Python pipeline I wrote. It takes each leg's GPX track, pulls free elevation tiles and OpenStreetMap water and roads, and builds a 100 mm square tile in three printable parts: a water base, land with real terrain relief, and the route raised in gold on top. Each part prints in its own filament."
     ],
     outcome: [
-      "A finished poster, tiles and jigs that assemble into one shadow box, with every number on it taken from my own race.",
-      "The pipeline is reusable. I've already adapted it for a friend's 100-mile ultramarathon, with a landscape poster and a shaded-relief terrain tile of the full course."
+      "Wisconsin was the first: a finished poster and course tiles in one shadow box, with every number on it taken from my own race.",
+      "The pipeline is reusable, and I'm now building a second one for a friend who ran the Lean Horse 100, a 100-mile ultramarathon in the Black Hills: a landscape poster with every aid station and split, and a shaded-relief terrain tile of the full course."
     ],
     metrics: [
       { value: "3", label: "Terrain tiles" },
-      { value: "4", label: "Printed jigs" },
+      { value: "2", label: "Builds (1 underway)" },
       { value: "11 × 17", label: "Poster, 300 dpi" },
       { value: "GPX → STL", label: "Automated" }
     ],
@@ -181,13 +180,10 @@ const entries: ProjectEntry[] = [
       "Poster generated from race GPX, splits and OpenStreetMap data.",
       "Blender Python script turns each course into a 3-part printable terrain tile.",
       "Real elevation from free terrain tiles, with water and roads from OpenStreetMap.",
-      "Four CAD jigs with dovetail tabs register tiles and medal to the print.",
-      "Pipeline reused for a 100-mile ultramarathon poster and tile."
+      "Second build underway for a friend's Lean Horse 100 ultramarathon."
     ],
     gallery: [
-      { src: "/media/shadowbox-jigs.jpg", alt: "CAD model of the four poster jigs over the poster" },
-      { src: "/media/shadowbox-jig-tabs.jpg", alt: "Close-up of the dovetail tabs joining two jigs" },
-      { src: "/media/shadowbox-terrain.jpg", alt: "Shaded-relief terrain tile preview for a 100-mile course" }
+      { src: "/media/shadowbox-terrain.jpg", alt: "Shaded-relief terrain tile preview for the Lean Horse 100 course, in progress" }
     ]
   },
   {
