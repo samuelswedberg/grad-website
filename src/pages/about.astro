@@ -1,7 +1,9 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
+import SkyPage from "../components/SkyPage.astro"
+import SkyFooter from "../components/SkyFooter.astro"
+import RuneText from "../components/RuneText.astro"
 import { focusAreas, siteLinks, tools } from "@/lib/site-data"
-import styles from "@/styles/about.module.css"
 
 const experience = [
   {
@@ -40,147 +42,341 @@ const education = {
   detail: "Grounded in embedded systems, low-level programming, electronics, digital signal processing, and full-stack engineering — with focused coursework in computer architecture, control systems, VLSI design, hardware for machine learning, and a 9-month capstone replicating a commercial sim racing system using STM32 microcontrollers, CAN bus, and custom PCB design."
 }
 
-const tickerTools = [...tools, "React", "Rust", ...tools, "React", "Rust"]
+const allTools = [...tools, "React", "Rust"]
+const contact = [
+  { label: "GitHub", href: siteLinks.github, external: true },
+  { label: "LinkedIn", href: siteLinks.linkedin, external: true },
+  { label: "Email", href: siteLinks.email, external: false },
+]
 ---
 
-<BaseLayout title="About | Samuel Swedberg" description="Background, focus areas, and engineering interests." immersive>
-  <div class:list={[styles.page]} style="font-family: 'Inter', sans-serif;">
-    <nav class={styles.nav}>
-      <a href="/" class={styles.wordMark}>
-        <h1 class={styles.wordMarkTitle}>Samuel Swedberg</h1>
-        <span class={styles.wordMarkSubtitle}>Engineer. Creator. Builder.</span>
-      </a>
+<BaseLayout title="About | Samuel Swedberg" description="Background, focus areas, and engineering interests." bare>
+  <SkyPage current="about">
+    <section class="ab-hero">
+      <figure class="ab-portrait sky-frame" data-ascii="1.35" data-reveal style="--i:3">
+        <img src="/media/upscaledlinkedin.png" alt="Portrait of Samuel Swedberg" />
+      </figure>
 
-      <div class={styles.navLinks}>
-        <a href="/projects" class={styles.navLink}>Projects</a>
-        <a href="/about" class:list={[styles.navLink, styles.activeNavLink]}>About</a>
-        <a href={siteLinks.linkedin} class={styles.navLink} target="_blank" rel="noreferrer">Contact</a>
+      <div class="ab-intro">
+        <p class="sky-kicker" data-reveal style="--i:2"><span data-decode>// 02 · about</span></p>
+        <h1 class="sky-title ab-title" data-reveal style="--i:2">
+          <span data-decode>Engineer.</span><br />
+          <span data-decode>Creator.</span><br />
+          <span class="ab-accent" data-decode>Builder.</span>
+        </h1>
+        <div class="sky-title-runes" data-reveal style="--i:3"><RuneText text="engineer creator builder" /></div>
+
+        <div class="ab-copy" data-reveal style="--i:4">
+          <p>
+            I specialize in the gray area between design and deep engineering. Most of my work lives
+            where embedded systems, software, and product thinking have to cooperate to produce
+            something usable in the real world.
+          </p>
+          <blockquote>
+            "Engineering is the art of organizing and directing people and controlling the forces and
+            materials of nature for the benefit of humanity."
+          </blockquote>
+        </div>
       </div>
-    </nav>
+    </section>
 
-    <main class={styles.main}>
-      <section class:list={[styles.heroSection, styles.reveal]}>
-        <div class={styles.portraitColumn}>
-          <div class={styles.portraitFrame}>
-            <img
-              src="/media/upscaledlinkedin.png"
-              alt="Samuel Swedberg portrait"
-              class={styles.portraitImage}
-              style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"
-            />
-          </div>
-        </div>
-
-        <div class={styles.copyColumn}>
-          <h2 class={styles.heroTitle}>
-            Engineer.
-            <br />
-            Creator.
-            <br />
-            <span>Builder.</span>
-          </h2>
-
-          <div class={styles.heroCopy}>
-            <p>
-              I specialize in the gray area between design and deep engineering. Most of my work
-              lives where embedded systems, software, and product thinking have to cooperate to
-              produce something usable in the real world.
-            </p>
-            <p class={styles.heroQuote}>
-              "Engineering is the art of organizing and directing people and controlling the
-              forces and materials of nature for the benefit of humanity."
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class:list={[styles.experienceSection, styles.revealDelayed]}>
-        <div class={styles.experienceLabelColumn}>
-          <h3 class={styles.sectionLabel}>Experience</h3>
-        </div>
-
-        <div class={styles.experienceContentColumn}>
-          <div class={styles.timeline}>
-            {experience.map((item, index) => (
-              <div class={styles.timelineItem}>
-                <div
-                  class:list={[styles.gradientDot, index === 0 && styles.featuredGradientDot]}
-                  aria-hidden="true"
-                />
-                <div class={styles.timelineHeader}>
-                  <div class={styles.timelineHeadingBlock}>
-                    <h4 class:list={[index === 0 && styles.featuredTimelineTitle]}>{item.title}</h4>
-                    <p class={styles.timelineCompany}>{item.company}</p>
-                  </div>
-                  <span>{item.years}</span>
-                </div>
-                <p class={styles.timelineMeta}>
-                  {item.type} · {item.location}
-                </p>
-                <p>{item.description}</p>
-              </div>
-            ))}
-          </div>
-
-          <div class={styles.focusAreaBlock}>
-            <h3 class={styles.sectionLabel}>Education</h3>
-            <div class={styles.educationCard}>
-              <h4>{education.school}</h4>
-              <p class={styles.educationDegree}>{education.degree}</p>
-              <p class={styles.educationYears}>{education.years}</p>
-              <p class={styles.educationDetail}>{education.detail}</p>
+    <section class="ab-section" data-reveal style="--i:5">
+      <h2 class="sky-h2"><span class="sky-h2-num">01</span>Experience</h2>
+      <ol class="ab-timeline">
+        {experience.map((item, i) => (
+          <li class:list={[i === 0 && "ab-now"]}>
+            <div class="ab-tl-head">
+              <h3>{item.title}</h3>
+              <span class="ab-years">{item.years}</span>
             </div>
-          </div>
+            <p class="ab-company">{item.company}</p>
+            <p class="ab-meta">{item.type} · {item.location}</p>
+            <p>{item.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
 
-          <div class={styles.focusAreaBlock}>
-            <h3 class={styles.sectionLabel}>Focus Areas</h3>
-            <ul class={styles.focusAreaList}>
-              {focusAreas.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          </div>
+    <div class="ab-two">
+      <section class="ab-section" data-reveal style="--i:6">
+        <h2 class="sky-h2"><span class="sky-h2-num">02</span>Education</h2>
+        <div class="ab-edu sky-frame">
+          <h3>{education.school}</h3>
+          <p class="ab-company">{education.degree}</p>
+          <p class="ab-meta">{education.years}</p>
+          <p>{education.detail}</p>
         </div>
       </section>
 
-      <section class={styles.tickerSection}>
-        <div class={styles.tickerWrapper}>
-          <div class={styles.tickerTrack}>
-            {tickerTools.map((tool, index) => (
-              <span class={styles.tickerItem}>{tool}</span>
-            ))}
-          </div>
-
-          <div class={styles.tickerTrack} aria-hidden="true">
-            {tickerTools.map((tool, index) => (
-              <span class={styles.tickerItem}>{tool}</span>
-            ))}
-          </div>
-        </div>
+      <section class="ab-section" data-reveal style="--i:7">
+        <h2 class="sky-h2"><span class="sky-h2-num">03</span>Focus Areas</h2>
+        <ul class="ab-focus">
+          {focusAreas.map((f) => <li>{f}</li>)}
+        </ul>
       </section>
+    </div>
 
-      <section class={styles.contactSection}>
-        <p class={styles.contactLabel}>Get in touch</p>
-        <div class={styles.contactLinks}>
-          <a href={siteLinks.github} target="_blank" rel="noreferrer" class={styles.contactLink}>
-            <span>GitHub</span>
-            <i class={`ph-bold ph-arrow-up-right ${styles.contactArrow}`}></i>
-          </a>
-          <a href={siteLinks.linkedin} target="_blank" rel="noreferrer" class={styles.contactLink}>
-            <span>LinkedIn</span>
-            <i class={`ph-bold ph-arrow-up-right ${styles.contactArrow}`}></i>
-          </a>
-          <a href={siteLinks.email} class={styles.contactLink}>
-            <span>Email</span>
-            <i class={`ph-bold ph-arrow-up-right ${styles.contactArrow}`}></i>
-          </a>
-        </div>
-      </section>
+    <section class="ab-section" data-reveal style="--i:8">
+      <h2 class="sky-h2"><span class="sky-h2-num">04</span>Toolkit</h2>
+      <div class="ab-ticker">
+        <ul class="sky-tags ab-track">
+          {allTools.map((t) => <li>{t}</li>)}
+        </ul>
+        <ul class="sky-tags ab-track" aria-hidden="true">
+          {allTools.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+    </section>
 
-      <footer class={styles.footer}>
-        <span>2026 Samuel Swedberg</span>
-        <a href="/projects" class={styles.footerLinks}>Projects</a>
-      </footer>
-    </main>
-  </div>
+    <section class="ab-section" data-reveal style="--i:9">
+      <h2 class="sky-h2"><span class="sky-h2-num">05</span>Get in Touch</h2>
+      <ul class="ab-contact">
+        {contact.map((c) => (
+          <li>
+            <a href={c.href} {...(c.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+              <span class="ab-contact-mark" aria-hidden="true">&gt;</span>
+              {c.label}
+              <span class="sky-arrow" aria-hidden="true">--&gt;</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <SkyFooter i={10} />
+  </SkyPage>
 </BaseLayout>
+
+<style>
+  .ab-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: 64px;
+    align-items: start;
+    margin-bottom: 104px;
+  }
+  .ab-portrait {
+    margin: 0;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .ab-portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    transform: scale(1.35);
+    transform-origin: 50% 25%;
+  }
+  /* once the script has drawn the portrait in characters, the photo waits underneath */
+  :global(.sky-ascii) {
+    position: absolute;
+    inset: 10px;
+    margin: 0;
+    overflow: hidden;
+    color: var(--sky-violet);
+    font-family: var(--sky-mono);
+    letter-spacing: 0;
+    white-space: pre;
+    background: var(--sky-bg);
+    text-shadow: 0 0 8px rgba(168, 146, 236, 0.35);
+    transition: opacity 0.6s;
+  }
+  .ab-portrait:hover :global(.sky-ascii),
+  .ab-portrait:global(.sky-ascii-photo) :global(.sky-ascii) {
+    opacity: 0;
+  }
+
+  .ab-title {
+    font-size: clamp(40px, 6.4vw, 84px);
+  }
+  .ab-accent {
+    color: var(--sky-violet);
+  }
+  .ab-copy {
+    margin-top: 36px;
+    max-width: 58ch;
+    font-size: 16px;
+  }
+  .ab-copy p {
+    margin: 0;
+  }
+  .ab-copy blockquote {
+    margin: 28px 0 0;
+    padding-left: 1.4em;
+    border-left: 1px solid var(--sky-violet-dim);
+    color: var(--sky-dim);
+    font-style: italic;
+  }
+
+  .ab-section {
+    margin-bottom: 88px;
+  }
+  .ab-timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 2em;
+    border-left: 1px dashed var(--sky-faint);
+    max-width: 80ch;
+  }
+  .ab-timeline li {
+    position: relative;
+    margin-bottom: 44px;
+  }
+  .ab-timeline li::before {
+    content: "+";
+    position: absolute;
+    left: calc(-2em - 0.32em);
+    top: 0.1em;
+    color: var(--sky-violet-dim);
+    background: var(--sky-bg);
+    line-height: 1.2;
+  }
+  .ab-timeline li.ab-now::before {
+    content: "*";
+    color: var(--sky-violet);
+    text-shadow: 0 0 10px rgba(168, 146, 236, 0.8);
+  }
+  .ab-tl-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    align-items: baseline;
+  }
+  .ab-section h3 {
+    margin: 0;
+    color: var(--sky-ink);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .ab-years {
+    color: var(--sky-dim);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+  }
+  .ab-company {
+    margin: 4px 0 0;
+    color: var(--sky-green);
+  }
+  .ab-meta {
+    margin: 2px 0 12px;
+    color: var(--sky-dim);
+    font-size: 13px;
+  }
+  .ab-timeline p:last-child,
+  .ab-edu p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ab-two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+  }
+  .ab-edu {
+    padding: 28px;
+  }
+  .ab-focus {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ab-focus li {
+    position: relative;
+    margin-bottom: 14px;
+    padding-left: 2em;
+  }
+  .ab-focus li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    color: var(--sky-violet);
+  }
+
+  .ab-ticker {
+    display: flex;
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+  .ab-track {
+    flex: none;
+    flex-wrap: nowrap;
+    gap: 0 28px;
+    padding-right: 28px;
+    font-size: 14px;
+    animation: ab-scroll 40s linear infinite;
+  }
+  .ab-ticker:hover .ab-track {
+    animation-play-state: paused;
+  }
+  @keyframes ab-scroll {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ab-ticker {
+      mask-image: none;
+    }
+    .ab-track {
+      flex-wrap: wrap;
+      animation: none;
+    }
+    .ab-track[aria-hidden] {
+      display: none;
+    }
+  }
+
+  .ab-contact {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ab-contact a {
+    display: inline-flex;
+    gap: 0.6em;
+    padding: 6px 0;
+    color: var(--sky-ink);
+    font-size: clamp(26px, 4vw, 44px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: text-shadow 0.3s;
+  }
+  .ab-contact-mark {
+    color: var(--sky-violet);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .ab-contact .sky-arrow {
+    color: var(--sky-dim);
+    font-weight: 400;
+  }
+  .ab-contact a:hover,
+  .ab-contact a:focus-visible {
+    text-shadow: 0 0 24px rgba(168, 146, 236, 0.55);
+  }
+  .ab-contact a:hover .ab-contact-mark,
+  .ab-contact a:focus-visible .ab-contact-mark {
+    opacity: 1;
+  }
+
+  @media (max-width: 860px) {
+    .ab-hero {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .ab-portrait {
+      max-width: 340px;
+    }
+    .ab-two {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

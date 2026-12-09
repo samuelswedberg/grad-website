@@ -2,8 +2,8 @@
 import BaseLayout from "../../layouts/BaseLayout.astro"
 import SkyPage from "../../components/SkyPage.astro"
 import RuneText from "../../components/RuneText.astro"
+import SkyFooter from "../../components/SkyFooter.astro"
 import { projects } from "@/lib/projects-data"
-import { siteLinks } from "@/lib/site-data"
 
 const RULE = "─".repeat(240)
 ---
@@ -54,17 +54,7 @@ const RULE = "─".repeat(240)
       ))}
     </ol>
 
-    <footer class="pj-foot" data-reveal style={`--i:${5 + projects.length}`}>
-      <div class="pj-rule" aria-hidden="true">{RULE}</div>
-      <div class="pj-foot-row">
-        <span>© 2026 · S. Swedberg</span>
-        <span class="pj-foot-links">
-          <a href={siteLinks.github} target="_blank" rel="noreferrer">github</a>
-          <a href={siteLinks.linkedin} target="_blank" rel="noreferrer">linkedin</a>
-          <a href={siteLinks.email}>email</a>
-        </span>
-      </div>
-    </footer>
+    <SkyFooter i={5 + projects.length} />
   </SkyPage>
 </BaseLayout>
 
@@ -233,33 +223,6 @@ const RULE = "─".repeat(240)
   .pj-item:hover .pj-arrow,
   .pj-item:focus-visible .pj-arrow {
     transform: translateX(6px);
-  }
-
-  .pj-foot {
-    margin-top: 8px;
-    color: var(--sky-dim);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .pj-foot-row {
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-top: 20px;
-  }
-  .pj-foot-links {
-    display: flex;
-    gap: 20px;
-  }
-  .pj-foot a {
-    color: var(--sky-dim);
-    transition: color 0.2s;
-  }
-  .pj-foot a:hover,
-  .pj-foot a:focus-visible {
-    color: var(--sky-violet);
   }
 
   @media (max-width: 760px) {

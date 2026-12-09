@@ -93,6 +93,76 @@ if (animate) {
   })
 }
 
+// ---------- contents: mark the section being read ----------
+const toc = [...document.querySelectorAll("[data-toc] a[href^='#']")]
+const sections = toc.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))))
+if (toc.length) {
+  let queued = false
+  const update = () => {
+    queued = false
+    let current = 0
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * 0.4) current = i })
+    toc.forEach((a, i) => (i === current ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")))
+  }
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(update) } }, { passive: true })
+  update()
+}
+
+// ---------- portraits drawn in characters; the photo shows through on hover ----------
+const RAMP = " .:-=+*#%@"
+for (const fig of document.querySelectorAll("[data-ascii]")) {
+  const img = fig.querySelector("img")
+  const pre = document.createElement("pre")
+  pre.className = "sky-ascii"
+  pre.setAttribute("aria-hidden", "true")
+  fig.append(pre)
+  const COLS = 96
+  let rows = 0
+  const build = () => {
+    const box = fig.getBoundingClientRect()
+    if (!box.width || !img.naturalWidth) return
+    rows = Math.round(COLS * (box.height / box.width) * 0.5) // a character cell is about twice as tall as wide
+    const c = document.createElement("canvas")
+    c.width = COLS; c.height = rows
+    const x = c.getContext("2d", { willReadFrequently: true })
+    // crop like object-fit: cover
+    const want = box.width / box.height, have = img.naturalWidth / img.naturalHeight
+    let sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0
+    if (have > want) { sw = sh * want; sx = (img.naturalWidth - sw) / 2 } else { sh = sw / want; sy = (img.naturalHeight - sh) * 0.3 }
+    // zoom in a little toward the face (upper middle of a head-and-shoulders portrait)
+    const zoom = parseFloat(fig.dataset.ascii) || 1
+    sx += (sw - sw / zoom) / 2; sy += (sh - sh / zoom) * 0.25; sw /= zoom; sh /= zoom
+    x.drawImage(img, sx, sy, sw, sh, 0, 0, COLS, rows)
+    const d = x.getImageData(0, 0, COLS, rows).data
+    const lum = new Float32Array(COLS * rows)
+    let lo = 1, hi = 0
+    for (let i = 0; i < lum.length; i++) {
+      const v = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255
+      lum[i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v)
+    }
+    let out = ""
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < COLS; col++) {
+        const v = smooth(0.2, 1, (lum[r * COLS + col] - lo) / Math.max(0.01, hi - lo))
+        out += RAMP[Math.min(RAMP.length - 1, Math.floor(Math.pow(v, 0.85) * RAMP.length))]
+      }
+      out += "\n"
+    }
+    pre.textContent = out
+    fit()
+  }
+  const fit = () => {
+    const box = fig.getBoundingClientRect()
+    if (!rows) return
+    pre.style.fontSize = `${box.width / COLS / 0.6}px`
+    pre.style.lineHeight = `${box.height / rows}px`
+  }
+  if (img.complete) build()
+  else img.addEventListener("load", build, { once: true })
+  new ResizeObserver(fit).observe(fig)
+  fig.addEventListener("click", () => fig.classList.toggle("sky-ascii-photo"))
+}
+
 // ---------- the sky ----------
 const canvas = document.getElementById("sky-canvas")
 const g = canvas && canvas.getContext("2d")

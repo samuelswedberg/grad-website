@@ -1,216 +1,454 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro"
-import ProjectsNav from "../../components/ProjectsNav.astro"
+import SkyPage from "../../components/SkyPage.astro"
+import SkyFooter from "../../components/SkyFooter.astro"
+import RuneText from "../../components/RuneText.astro"
 import { projects, sectionLinks } from "@/lib/projects-data"
-import { cn } from "@/lib/utils"
-import styles from "@/styles/projects.module.css"
 
 export function getStaticPaths() {
   return projects.map((project, index) => ({
     params: { slug: project.id },
     props: {
       project,
+      index,
       nextProject: projects[(index + 1) % projects.length],
     },
   }))
 }
 
-const { project, nextProject } = Astro.props
+const { project, index, nextProject } = Astro.props
+const num = (n: number) => String(n).padStart(2, "0")
 
-const activeSectionLinks = [
-  ...sectionLinks,
-  ...(project.gallery?.length ? [{ id: "gallery", label: "05. Gallery" }] : []),
+// section labels in the data look like "01. Overview"; keep the words, number them here
+const sections = [
+  ...sectionLinks.map((s) => ({ id: s.id, label: s.label.replace(/^\d+\.\s*/, "") })),
+  ...(project.gallery?.length ? [{ id: "gallery", label: "Gallery" }] : []),
+]
+const meta = [
+  { key: "role", value: project.role },
+  { key: "year", value: project.year },
 ]
 ---
 
-<BaseLayout title={`${project.title} | Samuel Swedberg`} description={project.description} immersive>
-  <div class={styles.page} style="font-family: 'Inter', sans-serif;">
-    <ProjectsNav currentPath={Astro.url.pathname} />
+<BaseLayout title={`${project.title} | Samuel Swedberg`} description={project.description} bare>
+  <SkyPage current="projects">
+    <a href="/projects" class="pd-back" data-reveal style="--i:2">
+      <span aria-hidden="true">&lt;--</span> <span data-decode>back to projects</span>
+    </a>
 
-    <main class={styles.main}>
-      <div class={cn(styles.revealText, "pb-20")}>
-        <a href="/projects" class={styles.detailBackButton}>
-          <span class={styles.detailBackLine} aria-hidden="true"></span>
-          Back to Index
-        </a>
+    <header class="pd-hero">
+      <p class="sky-kicker" data-reveal style="--i:2">
+        <span data-decode>{`// project ${num(index + 1)} · ${project.subtitle}`}</span>
+      </p>
+      <h1 class="sky-title" data-reveal style="--i:3"><span data-decode>{project.title}</span></h1>
+      <div class="sky-title-runes" data-reveal style="--i:4"><RuneText text={project.title} /></div>
 
-        <header class="mb-8 grid grid-cols-1 items-end gap-12 lg:grid-cols-12">
-          <div class="lg:col-span-8">
-            <h1 class={cn(styles.fontDisplay, styles.detailTitle)}>{project.title}</h1>
-            <p class={styles.detailSubtitle}>{project.subtitle}</p>
+      <dl class="pd-meta" data-reveal style="--i:5">
+        {meta.map((m) => (
+          <div>
+            <dt>{m.key}</dt>
+            <dd>{m.value}</dd>
           </div>
+        ))}
+        <div>
+          <dt>stack</dt>
+          <dd>
+            <ul class="sky-tags">{project.tags.map((t) => <li>{t}</li>)}</ul>
+          </dd>
+        </div>
+      </dl>
+    </header>
 
-          <div class={cn(styles.detailMetaBlock, "flex h-full flex-col justify-end lg:col-span-4 lg:text-right")}>
-            <div class="space-y-1">
-              <span class={styles.detailMetaLabel}>Role</span>
-              <span class={styles.detailMetaValue}>{project.role}</span>
+    {project.heroImage ? (
+      <figure class="pd-hero-img sky-frame" data-reveal style="--i:6">
+        <img src={project.heroImage} alt={`${project.title}, project poster`} />
+      </figure>
+    ) : project.cta ? (
+      <a class="pd-cta sky-frame" href={project.cta.href} target="_blank" rel="noreferrer" data-reveal style="--i:6">
+        <span class="pd-cta-label">
+          <span class="pd-cta-mark" aria-hidden="true">&gt;</span> {project.cta.label}
+          <span class="sky-arrow" aria-hidden="true">--&gt;</span>
+        </span>
+        <span class="pd-cta-desc">{project.cta.description}</span>
+      </a>
+    ) : null}
 
-              <span class={styles.detailMetaLabel}>Year</span>
-              <span class={styles.detailMetaValue}>{project.year}</span>
+    <div class="pd-grid">
+      <aside class="pd-aside" data-reveal style="--i:7">
+        <div class="pd-sticky">
+          <nav data-toc aria-label="Contents">
+            <p class="pd-aside-head">// contents</p>
+            <ol>
+              {sections.map((s, i) => (
+                <li>
+                  <a href={`#${s.id}`}>
+                    <span class="pd-toc-num">{num(i + 1)}</span>
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
 
-              <span class={styles.detailMetaLabel}>Stack</span>
-              <span class="block text-sm font-bold uppercase text-gray-300">
-                {project.tags.join(", ")}
-              </span>
-            </div>
-          </div>
-        </header>
-
-        {project.heroImage ? (
-          <div class={styles.heroImageFrame}>
-            <img
-              src={project.heroImage}
-              alt={project.title}
-              class={styles.heroImageFill}
-              style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"
-            />
-            <div class={styles.heroImageOverlay}></div>
-          </div>
-        ) : project.cta ? (
-          <a
-            href={project.cta.href}
-            target="_blank"
-            rel="noreferrer"
-            class={styles.ctaFrame}
-          >
-            <div class={styles.caseStudyGradient}></div>
-            <div class={styles.ctaContent}>
-              <span class={styles.ctaDescription}>{project.cta.description}</span>
-              <span class={styles.ctaLabel}>{project.cta.label} <i class="ph-bold ph-arrow-up-right"></i></span>
-            </div>
-          </a>
-        ) : (
-          <div class={styles.caseStudyFrame}>
-            <div class={styles.caseStudyGradient}></div>
-            <div class={styles.caseStudyLineTop}></div>
-            <div class={styles.caseStudyLineBottom}></div>
-            <div class={styles.caseStudyCircle}></div>
-          </div>
-        )}
-
-        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <aside class="lg:col-span-3">
-            <div class="lg:sticky lg:top-32">
-              <h3 class="mb-6 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">
-                <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
-                Case Study
-              </h3>
-              <ul class="space-y-3 text-sm">
-                {activeSectionLinks.map((section, index) => (
+          {project.links?.length ? (
+            <div class="pd-links">
+              <p class="pd-aside-head">// links</p>
+              <ul>
+                {project.links.map((link) => (
                   <li>
-                    <a
-                      href={`#${section.id}`}
-                      class={cn(styles.tocLink, index === 0 && styles.activeTocLink)}
-                    >
-                      {section.label}
+                    <a href={link.href} target="_blank" rel="noreferrer">
+                      {link.label} <span class="sky-arrow" aria-hidden="true">↗</span>
                     </a>
                   </li>
                 ))}
               </ul>
-
-              {project.links?.length ? (
-                <div class={styles.tocLinks}>
-                  <h3 class="mb-4 mt-10 flex items-center gap-3 text-sm font-bold uppercase tracking-[0.2em] text-[var(--color-accent)]">
-                    <span class="h-2 w-2 rounded-full bg-[var(--color-accent)]"></span>
-                    Links
-                  </h3>
-                  <ul class="space-y-2 text-sm">
-                    {project.links.map((link) => (
-                      <li>
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          class={styles.tocExternalLink}
-                        >
-                          {link.label}
-                          <i class={`ph-bold ph-arrow-up-right ${styles.tocLinkArrow}`} aria-hidden="true"></i>
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ) : null}
             </div>
-          </aside>
-
-          <article class={cn(styles.article, "lg:col-span-8 lg:col-start-5")}>
-            <section id="overview" class="scroll-mt-32">
-              <h2 class={styles.sectionTitle}>Overview</h2>
-              <p class={styles.leadParagraph}>{project.overview}</p>
-            </section>
-
-            <section id="challenge" class="scroll-mt-32">
-              <h2 class={styles.sectionTitle}>The Challenge</h2>
-              {project.challenge.map((paragraph) => (
-                <p class={styles.bodyParagraph}>{paragraph}</p>
-              ))}
-            </section>
-
-            <section id="solution" class="scroll-mt-32">
-              <h2 class={styles.sectionTitle}>Solution</h2>
-              {project.solution.map((paragraph) => (
-                <p class={styles.bodyParagraph}>{paragraph}</p>
-              ))}
-
-              {project.metrics ? (
-                <div class={styles.metricPanel}>
-                  <h4 class={styles.sectionTitle}>By the Build</h4>
-                  <div class="flex flex-wrap justify-between gap-y-6">
-                    {project.metrics.map((metric) => (
-                      <div>
-                        <span class={cn(styles.fontDisplay, styles.metricValue)}>{metric.value}</span>
-                        <span class={styles.metricLabel}>{metric.label}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-
-              {project.bullets ? (
-                <ul class={styles.bulletList}>
-                  {project.bullets.map((item) => (
-                    <li>{item}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-
-            <section id="outcome" class="scroll-mt-32">
-              <h2 class={styles.sectionTitle}>Outcome</h2>
-              {project.outcome.map((paragraph) => (
-                <p class={styles.bodyParagraph}>{paragraph}</p>
-              ))}
-            </section>
-
-            {project.gallery?.length ? (
-              <section id="gallery" class="scroll-mt-32">
-                <h2 class={styles.sectionTitle}>Gallery</h2>
-                <div class={styles.galleryGrid}>
-                  {project.gallery.map((image) => (
-                    <div class={styles.galleryItem}>
-                      <img
-                        src={image.src}
-                        alt={image.alt}
-                        class={styles.galleryImage}
-                        style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;"
-                        loading="lazy"
-                      />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
-            <div class={styles.articleFooter}>
-              <h3 class={cn(styles.fontDisplay, "m-0 text-3xl uppercase")}>Next Project</h3>
-              <a href={`/projects/${nextProject.id}`} class={styles.nextButton}>
-                View
-              </a>
-            </div>
-          </article>
+          ) : null}
         </div>
-      </div>
-    </main>
-  </div>
+      </aside>
+
+      <article class="pd-article" data-reveal style="--i:8">
+        <section id="overview">
+          <h2 class="sky-h2"><span class="sky-h2-num">01</span>Overview</h2>
+          <p class="pd-lead">{project.overview}</p>
+        </section>
+
+        <section id="challenge">
+          <h2 class="sky-h2"><span class="sky-h2-num">02</span>The Challenge</h2>
+          {project.challenge.map((p) => <p>{p}</p>)}
+        </section>
+
+        <section id="solution">
+          <h2 class="sky-h2"><span class="sky-h2-num">03</span>Solution</h2>
+          {project.solution.map((p) => <p>{p}</p>)}
+
+          {project.metrics ? (
+            <dl class="pd-metrics sky-frame">
+              {project.metrics.map((m) => (
+                <div>
+                  <dt>{m.label}</dt>
+                  <dd>{m.value}</dd>
+                </div>
+              ))}
+            </dl>
+          ) : null}
+
+          {project.bullets ? (
+            <ul class="pd-bullets">
+              {project.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          ) : null}
+        </section>
+
+        <section id="outcome">
+          <h2 class="sky-h2"><span class="sky-h2-num">04</span>Outcome</h2>
+          {project.outcome.map((p) => <p>{p}</p>)}
+        </section>
+
+        {project.gallery?.length ? (
+          <section id="gallery">
+            <h2 class="sky-h2"><span class="sky-h2-num">05</span>Gallery</h2>
+            <ul class="pd-gallery">
+              {project.gallery.map((img) => (
+                <li>
+                  <a href={img.src} target="_blank" rel="noreferrer" class="sky-frame">
+                    <img src={img.src} alt={img.alt} loading="lazy" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </article>
+    </div>
+
+    {projects.length > 1 ? (
+      <nav class="pd-next" aria-label="Next project" data-reveal style="--i:9">
+        <div class="sky-rule" aria-hidden="true">{"─".repeat(240)}</div>
+        <a href={`/projects/${nextProject.id}`}>
+          <span class="pd-next-label">next project</span>
+          <span class="pd-next-title">
+            {nextProject.title} <span class="sky-arrow" aria-hidden="true">--&gt;</span>
+          </span>
+        </a>
+      </nav>
+    ) : null}
+
+    <SkyFooter i={10} />
+  </SkyPage>
 </BaseLayout>
+
+<style>
+  .pd-back {
+    display: inline-block;
+    margin-bottom: 48px;
+    color: var(--sky-dim);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .pd-back:hover,
+  .pd-back:focus-visible {
+    color: var(--sky-violet);
+  }
+
+  .pd-hero {
+    margin-bottom: 56px;
+  }
+  .pd-meta {
+    display: grid;
+    gap: 6px;
+    margin: 40px 0 0;
+    font-size: 13px;
+  }
+  .pd-meta > div {
+    display: grid;
+    grid-template-columns: 7em 1fr;
+    align-items: baseline;
+  }
+  .pd-meta dt {
+    overflow: hidden;
+    white-space: nowrap;
+    padding-right: 1em;
+    color: var(--sky-faint);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .pd-meta dt::after {
+    content: " ····················";
+    color: var(--sky-faint);
+    letter-spacing: 0;
+  }
+  .pd-meta dd {
+    margin: 0;
+    color: var(--sky-ink);
+  }
+
+  .pd-hero-img {
+    margin: 0 0 88px;
+  }
+  .pd-hero-img img {
+    display: block;
+    width: 100%;
+    max-height: 70vh;
+    object-fit: cover;
+  }
+  .pd-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 88px;
+    padding: 40px 36px;
+    color: var(--sky-text);
+  }
+  .pd-cta-label {
+    color: var(--sky-ink);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .pd-cta-mark {
+    color: var(--sky-violet);
+  }
+  .pd-cta-desc {
+    color: var(--sky-dim);
+  }
+  .pd-cta:hover,
+  .pd-cta:focus-visible {
+    --c: var(--sky-violet);
+  }
+  .pd-cta:hover .pd-cta-label,
+  .pd-cta:focus-visible .pd-cta-label {
+    text-shadow: 0 0 24px rgba(168, 146, 236, 0.55);
+  }
+
+  .pd-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+    gap: 64px;
+  }
+  .pd-sticky {
+    position: sticky;
+    top: 40px;
+  }
+  .pd-aside-head {
+    margin: 0 0 12px;
+    color: var(--sky-dim);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .pd-aside ol,
+  .pd-aside ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+  }
+  .pd-aside a {
+    display: block;
+    padding: 3px 0;
+    color: var(--sky-text);
+    transition: color 0.2s;
+  }
+  .pd-toc-num {
+    display: inline-block;
+    width: 2.6em;
+    color: var(--sky-faint);
+    transition: color 0.2s;
+  }
+  .pd-aside a:hover,
+  .pd-aside a:focus-visible,
+  .pd-aside a[aria-current] {
+    color: var(--sky-ink);
+  }
+  .pd-aside a[aria-current] .pd-toc-num,
+  .pd-aside a:hover .pd-toc-num {
+    color: var(--sky-violet);
+  }
+  .pd-links {
+    margin-top: 40px;
+  }
+  .pd-links a {
+    color: var(--sky-green);
+  }
+  .pd-links a:hover,
+  .pd-links a:focus-visible {
+    color: var(--sky-ink);
+  }
+
+  .pd-article {
+    max-width: 72ch;
+  }
+  .pd-article section {
+    margin-bottom: 72px;
+    scroll-margin-top: 40px;
+  }
+  .pd-article p {
+    margin: 0 0 18px;
+  }
+  .pd-lead {
+    color: var(--sky-ink);
+    font-size: 17px;
+  }
+
+  .pd-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 24px;
+    margin: 40px 0;
+    padding: 28px;
+  }
+  .pd-metrics > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 6px;
+  }
+  .pd-metrics dd {
+    margin: 0;
+    color: var(--sky-ink);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+  }
+  .pd-metrics dt {
+    color: var(--sky-dim);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .pd-bullets {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+  .pd-bullets li {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 2em;
+  }
+  .pd-bullets li::before {
+    content: "+";
+    position: absolute;
+    left: 0;
+    color: var(--sky-violet);
+  }
+
+  .pd-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .pd-gallery a {
+    display: block;
+    padding: 6px;
+    --l: 10px;
+  }
+  .pd-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: saturate(0.85) brightness(0.9);
+    transition: filter 0.3s;
+  }
+  .pd-gallery a:hover,
+  .pd-gallery a:focus-visible {
+    --c: var(--sky-violet);
+  }
+  .pd-gallery a:hover img,
+  .pd-gallery a:focus-visible img {
+    filter: none;
+  }
+
+  .pd-next {
+    margin-top: 32px;
+  }
+  .pd-next a {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 36px 0 56px;
+  }
+  .pd-next-label {
+    color: var(--sky-dim);
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .pd-next-title {
+    color: var(--sky-ink);
+    font-size: clamp(24px, 3.6vw, 40px);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    transition: text-shadow 0.3s;
+  }
+  .pd-next a:hover .pd-next-title,
+  .pd-next a:focus-visible .pd-next-title {
+    text-shadow: 0 0 24px rgba(168, 146, 236, 0.55);
+  }
+  .pd-next a:hover .sky-arrow,
+  .pd-next a:focus-visible .sky-arrow {
+    transform: translateX(6px);
+  }
+
+  @media (max-width: 860px) {
+    .pd-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    .pd-sticky {
+      position: static;
+    }
+    .pd-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
