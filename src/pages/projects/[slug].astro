@@ -61,7 +61,7 @@ const meta = [
 
     {project.heroImage ? (
       <figure class="pd-hero-img sky-frame" data-reveal style="--i:6">
-        <img src={project.heroImage} alt={`${project.title}, project poster`} />
+        <img src={project.heroImage} alt={project.heroAlt ?? `${project.title}, project poster`} />
       </figure>
     ) : project.cta ? (
       <a class="pd-cta sky-frame" href={project.cta.href} target="_blank" rel="noreferrer" data-reveal style="--i:6">
