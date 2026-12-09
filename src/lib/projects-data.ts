@@ -280,6 +280,45 @@ const entries: ProjectEntry[] = [
     ]
   },
   {
+    id: "personal-apps",
+    title: "Personal App Suite",
+    subtitle: "Everyday tools built as Claude artifacts, on one design system",
+    year: "2026",
+    role: "Creator",
+    tags: ["Claude", "AI-Assisted Development", "Design Systems", "HTML / CSS / JS", "Mobile-First"],
+    description:
+      "A family of small apps I use every day, built with Claude as artifacts: language flashcards, a training and nutrition log, a trip planner, a purchase tracker and a travel calendar, all sharing one design system I made for them.",
+    overview:
+      "Whenever I caught myself juggling a spreadsheet, a notes app and three browser tabs for something I do often, I built a small app for it instead. Each one runs as a Claude artifact, so it works on my phone and laptop with nothing to host. The suite grew to five apps, and keeping them consistent turned into a project of its own.",
+    challenge: [
+      "Each app started life in a separate conversation, so they drifted apart: different colours, spacing, buttons and dark-mode rules. Fixing a style meant fixing it five times.",
+      "They also had to work as real tools on a phone, used one-handed, not as demos: bottom tabs, large tap targets, saved data and layouts that switch to a sidebar on a desktop."
+    ],
+    solution: [
+      "I built Yggdrasil, a design system with its own tokens, components and two themes: Antaeus (sage neutrals and a green accent, light and dark) and RetroCast, a retro weather-channel look. Every app loads the same shared stylesheet and behaviour script, so a change to Yggdrasil syncs to all of them.",
+      "I wrote the conventions down as a reusable Claude skill (naming, page head, tokens, components, the theme switch), so any new app or restyle starts on the system instead of drifting from it.",
+      "Hermes: spaced-repetition flashcards for languages, with writing correction and streaks. Antaeus: workout logging plus recipes and macros. Hestia: a trip planner with stays on a map, things to do and day-by-day routes. Andvari: a tracker for researching and deciding on purchases. Atlas: a calendar for time off and travel."
+    ],
+    outcome: [
+      "All five are tools I actually use on my phone and laptop, and switching between them feels like one product.",
+      "It changed how I build small tools: describe the need, build it with Claude, and let the design system keep it consistent."
+    ],
+    metrics: [
+      { value: "5", label: "Everyday apps" },
+      { value: "1", label: "Shared design system" },
+      { value: "2", label: "Themes, light + dark" },
+      { value: "0", label: "Servers to run" }
+    ],
+    bullets: [
+      "Five everyday apps built as Claude artifacts.",
+      "Yggdrasil design system: shared tokens, components and behaviours.",
+      "Two switchable themes, including a retro weather-channel look.",
+      "Phone-first layouts that become sidebar apps on desktop.",
+      "Conventions captured as a reusable Claude skill.",
+      "Theme changes sync to every app at once."
+    ]
+  },
+  {
     id: "aeolus",
     title: "Aeolus",
     subtitle: "Per-app volume control for macOS",
@@ -322,7 +361,7 @@ const entries: ProjectEntry[] = [
 ]
 
 // The order the projects list shows them in (and the "next project" chain follows).
-const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "goodevening", "forge"]
+const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "personal-apps", "goodevening", "forge"]
 export const projects: ProjectEntry[] = ORDER.map((id) => entries.find((p) => p.id === id)!).filter(Boolean)
 
 export const sectionLinks = [
