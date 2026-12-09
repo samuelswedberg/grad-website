@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro"
 import SkyPage from "../components/SkyPage.astro"
 import SkyFooter from "../components/SkyFooter.astro"
 import RuneText from "../components/RuneText.astro"
-import { focusAreas, siteLinks, tools } from "@/lib/site-data"
+import { focusAreas, siteLinks } from "@/lib/site-data"
 
 const experience = [
   {
@@ -42,7 +42,33 @@ const education = {
   detail: "Grounded in embedded systems, low-level programming, electronics, digital signal processing, and full-stack engineering — with focused coursework in computer architecture, control systems, VLSI design, hardware for machine learning, and a 9-month capstone replicating a commercial sim racing system using STM32 microcontrollers, CAN bus, and custom PCB design."
 }
 
-const allTools = ["FANUC", "B&R", ...tools, "React", "Rust"]
+// two rows that scroll in opposite directions: hardware and industrial on top, software and AI below
+const toolRows = [
+  [
+    "PLC Programming",
+    "Industrial Robotics",
+    "Commissioning",
+    "Embedded Systems",
+    "Firmware",
+    "Microcontrollers",
+    "Communication Protocols",
+    "PCB Design",
+    "CAD & 3D Printing",
+    "Hardware Debugging",
+  ],
+  [
+    "Machine Learning",
+    "Computer Vision",
+    "Speech Recognition",
+    "AI Agents",
+    "Reverse Engineering",
+    "IoT",
+    "Systems Programming",
+    "Web Development",
+    "APIs & Backends",
+    "Self-Hosting & DevOps",
+  ],
+]
 const contact = [
   { label: "GitHub", href: siteLinks.github, external: true },
   { label: "LinkedIn", href: siteLinks.linkedin, external: true },
@@ -118,14 +144,16 @@ const contact = [
 
     <section class="ab-section" data-reveal style="--i:8">
       <h2 class="sky-h2"><span class="sky-h2-num">04</span>Toolkit</h2>
-      <div class="ab-ticker">
-        <ul class="sky-tags ab-track">
-          {allTools.map((t) => <li>{t}</li>)}
-        </ul>
-        <ul class="sky-tags ab-track" aria-hidden="true">
-          {allTools.map((t) => <li>{t}</li>)}
-        </ul>
-      </div>
+      {toolRows.map((row, r) => (
+        <div class:list={["ab-ticker", r === 1 && "ab-ticker-rev"]}>
+          <ul class="sky-tags ab-track">
+            {row.map((t) => <li>{t}</li>)}
+          </ul>
+          <ul class="sky-tags ab-track" aria-hidden="true">
+            {row.map((t) => <li>{t}</li>)}
+          </ul>
+        </div>
+      ))}
     </section>
 
     <section class="ab-section" data-reveal style="--i:9">
@@ -316,6 +344,14 @@ const contact = [
     padding-right: 28px;
     font-size: 14px;
     animation: ab-scroll 40s linear infinite;
+  }
+  .ab-ticker + .ab-ticker {
+    margin-top: 14px;
+  }
+  .ab-ticker-rev .ab-track {
+    color: var(--sky-violet);
+    animation-direction: reverse;
+    animation-duration: 46s;
   }
   .ab-ticker:hover .ab-track {
     animation-play-state: paused;
