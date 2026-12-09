@@ -83,7 +83,7 @@ const training = [
   { value: "24 mi", label: "Swim" },
   { value: "210 h", label: "Swim · bike · run" },
 ]
-// oldest first, so the log reads as a build-up to the 70.3
+// listed oldest first; the page shows them newest first
 const races = [
   {
     name: "Fargo 5K",
@@ -118,7 +118,7 @@ const races = [
     detail: "A Thanksgiving-morning 10K in Fargo, two months after Wisconsin.",
   },
 ]
-// still to come, in the order they'll be raced
+// still to come, in the order they'll be raced (shown newest first, above the completed ones)
 const planned = [
   { name: "Fargo Half Marathon", date: "2027", result: "13.1 mi" },
   { name: "Perham Triathlon", date: "2027", result: "Triathlon" },
@@ -245,20 +245,8 @@ const planned = [
         ))}
       </dl>
       <p class="ab-subhead">// race log</p>
-      <ol class="ab-timeline ab-races">
-        {races.map((r) => (
-          <li class:list={[r.main && "ab-now"]}>
-            <div class="ab-tl-head">
-              <h3>{r.name}</h3>
-              <span class="ab-years">{r.date}</span>
-            </div>
-            <p class="ab-company">{r.result}</p>
-            <p>{r.detail}</p>
-          </li>
-        ))}
-      </ol>
       <ol class="ab-timeline ab-planned" aria-label="Planned races">
-        {planned.map((r) => (
+        {[...planned].reverse().map((r) => (
           <li class:list={[r.goal && "ab-goal"]}>
             <div class="ab-tl-head">
               <h3>{r.name}</h3>
@@ -266,6 +254,18 @@ const planned = [
             </div>
             <p class="ab-company"><span class="ab-plan-tag">planned</span> · {r.result}</p>
             {r.detail && <p>{r.detail}</p>}
+          </li>
+        ))}
+      </ol>
+      <ol class="ab-timeline ab-races" aria-label="Completed races">
+        {[...races].reverse().map((r) => (
+          <li class:list={[r.main && "ab-now"]}>
+            <div class="ab-tl-head">
+              <h3>{r.name}</h3>
+              <span class="ab-years">{r.date}</span>
+            </div>
+            <p class="ab-company">{r.result}</p>
+            <p>{r.detail}</p>
           </li>
         ))}
       </ol>
@@ -545,20 +545,26 @@ const planned = [
     text-transform: uppercase;
   }
   /* races still to come: the line turns dotted and faint, markers go hollow */
+  .ab-planned,
   .ab-races {
-    padding-bottom: 8px;
-  }
-  .ab-races li:last-child {
-    margin-bottom: 0;
-  }
-  .ab-planned {
     position: relative;
     padding-top: 56px;
+  }
+  .ab-planned {
     border-left: 1px dotted var(--sky-violet-dim);
     opacity: 0.85;
   }
+  .ab-planned li:last-child {
+    margin-bottom: 0;
+  }
+  .ab-races::before {
+    content: "// completed";
+  }
   .ab-planned::before {
     content: "// planned";
+  }
+  .ab-planned::before,
+  .ab-races::before {
     position: absolute;
     top: 18px;
     left: calc(-0.32em);
