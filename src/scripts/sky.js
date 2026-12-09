@@ -143,10 +143,19 @@ for (const fig of document.querySelectorAll("[data-ascii]")) {
       const v = (0.3 * d[i * 4] + 0.59 * d[i * 4 + 1] + 0.11 * d[i * 4 + 2]) / 255
       lum[i] = v; lo = Math.min(lo, v); hi = Math.max(hi, v)
     }
+    // Brightness alone loses dark hair against a dark backdrop, so also mark how far each
+    // cell's colour is from the backdrop (taken from the top corners, which are backdrop).
+    const corner = []
+    for (let r = 0; r < 3; r++) for (const col of [0, 1, 2, COLS - 3, COLS - 2, COLS - 1]) corner.push((r * COLS + col) * 4)
+    const bg = [0, 1, 2].map(k => corner.map(i => d[i + k]).sort((a, b) => a - b)[corner.length >> 1])
+    const away = i => Math.hypot(d[i * 4] - bg[0], d[i * 4 + 1] - bg[1], d[i * 4 + 2] - bg[2]) / 255
     let out = ""
     for (let r = 0; r < rows; r++) {
       for (let col = 0; col < COLS; col++) {
-        const v = smooth(0.2, 1, (lum[r * COLS + col] - lo) / Math.max(0.01, hi - lo))
+        const i = r * COLS + col
+        const t = (lum[i] - lo) / Math.max(0.01, hi - lo)
+        const dark = 1 - smooth(0.12, 0.3, t) // only dark areas use the colour cue; the face keeps its shading
+        const v = Math.max(smooth(0.2, 1, t), 0.5 * dark * smooth(0.025, 0.14, away(i)))
         out += RAMP[Math.min(RAMP.length - 1, Math.floor(Math.pow(v, 0.85) * RAMP.length))]
       }
       out += "\n"
