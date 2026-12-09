@@ -8,6 +8,7 @@ import SkyFooter from "../components/SkyFooter.astro"
 // The script below makes the characters shimmer; without it the shape simply stands.
 const SHAPE = [
   "                                    ",
+  "                                    ",
   "             ##########             ",
   "         ##################         ",
   "       ######################       ",
@@ -23,9 +24,11 @@ const SHAPE = [
   "              #######               ",
   "                                    ",
   "                                    ",
+  "                                    ",
   "              #######               ",
   "              #######               ",
   "              #######               ",
+  "                                    ",
   "                                    ",
 ]
 const DENSE = "@%#&$"
@@ -88,33 +91,37 @@ const ways = [
 
 <script is:inline define:vars={{ SHAPE }}>
   // The question mark as a solid: the shape above extruded into depth, turned about its upright
-  // axis and redrawn in characters each frame, shaded by a light from the upper left. Without
+  // axis, seen from a little above in perspective, and redrawn in characters each frame, shaded
+  // by a light from the upper left, with its silhouette picked out in white. Without
   // the script (or with reduced motion) the still version drawn at build time stays.
   const pre = document.querySelector(".nf-q")
   if (pre && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const ROWS = SHAPE.length, COLS = SHAPE[0].length
     const ASPECT = 1.9 // a character cell is about this many times taller than wide
-    const DEPTH = 2.6 // half the thickness, in character widths
+    const DEPTH = 2.2 // half the thickness, in character widths
     const RAMP = " .:-=+*x#%@"
     const cx = COLS / 2, cy = ROWS / 2
     const on = (r, c) => SHAPE[r]?.[c] === "#"
     const pts = [] // x, y, z, nx, ny, nz
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       if (!on(r, c)) continue
-      for (const ox of [0.25, 0.75]) for (const oy of [0.25, 0.75]) {
+      for (const ox of [0.17, 0.5, 0.83]) for (const oy of [0.17, 0.5, 0.83]) {
         const x = c + ox - cx, y = (r + oy - cy) * ASPECT
         pts.push(x, y, DEPTH, 0, 0, 1, x, y, -DEPTH, 0, 0, -1)
       }
       // walls where the shape ends
       for (const [dr, dc, nx, ny] of [[0, -1, -1, 0], [0, 1, 1, 0], [-1, 0, 0, -1], [1, 0, 0, 1]]) {
         if (on(r + dr, c + dc)) continue
-        for (let z = -DEPTH; z <= DEPTH; z += 0.4) for (const o of [0.25, 0.75]) {
+        for (let z = -DEPTH; z <= DEPTH; z += 0.3) for (const o of [0.17, 0.5, 0.83]) {
           const x = c - cx + (dc ? (dc > 0 ? 0.97 : 0.03) : o), y = (r - cy + (dr ? (dr > 0 ? 0.97 : 0.03) : o)) * ASPECT
           pts.push(x, y, z, nx, ny, 0)
         }
       }
     }
     const L = [-0.45, -0.35, 0.82] // light from the upper left, toward the viewer
+    const TILT = -0.3 // looking down on it a little (radians)
+    const ct = Math.cos(TILT), st = Math.sin(TILT)
+    const FOCAL = 46 // distance to the eye, in character widths: smaller is stronger perspective
     const lum = new Float32Array(ROWS * COLS), zb = new Float32Array(ROWS * COLS)
     // stray mist that stays put while the mark turns
     const mist = new Map()
@@ -131,22 +138,28 @@ const ways = [
       const a = t / 1400, ca = Math.cos(a), sa = Math.sin(a)
       lum.fill(0); zb.fill(-1e9)
       for (let i = 0; i < pts.length; i += 6) {
-        const x = pts[i] * ca + pts[i + 2] * sa, z = -pts[i] * sa + pts[i + 2] * ca
-        const col = Math.floor(x + cx), row = Math.floor(pts[i + 1] / ASPECT + cy)
+        // turn about the upright axis, then tip toward the viewer
+        const x = pts[i] * ca + pts[i + 2] * sa, z1 = -pts[i] * sa + pts[i + 2] * ca
+        const y = pts[i + 1] * ct - z1 * st, z = pts[i + 1] * st + z1 * ct
+        const p = FOCAL / (FOCAL - z)
+        const col = Math.floor(x * p + cx), row = Math.floor((y * p) / ASPECT + cy)
         if (col < 0 || row < 0 || col >= COLS || row >= ROWS) continue
         const k = row * COLS + col
         if (z <= zb[k]) continue
         zb[k] = z
-        const nx = pts[i + 3] * ca + pts[i + 5] * sa, nz = -pts[i + 3] * sa + pts[i + 5] * ca
-        lum[k] = 0.12 + 0.82 * Math.max(0, nx * L[0] + pts[i + 4] * L[1] + nz * L[2]) + grain[k]
+        const nx = pts[i + 3] * ca + pts[i + 5] * sa, nz1 = -pts[i + 3] * sa + pts[i + 5] * ca
+        const ny = pts[i + 4] * ct - nz1 * st, nz = pts[i + 4] * st + nz1 * ct
+        lum[k] = 0.12 + 0.82 * Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]) + grain[k]
       }
+      const solid = (r, c) => r >= 0 && c >= 0 && r < ROWS && c < COLS && zb[r * COLS + c] > -1e9
       let html = ""
       for (let r = 0; r < ROWS; r++) {
         for (let c = 0; c < COLS; c++) {
           const k = r * COLS + c, v = lum[k]
           if (zb[k] > -1e9) {
             const ch = RAMP[Math.max(1, Math.min(RAMP.length - 1, Math.round(v * (RAMP.length - 1))))]
-            html += `<span class="${v > 0.55 ? "d" : "e"}">${ch}</span>`
+            const rim = !solid(r - 1, c) || !solid(r + 1, c) || !solid(r, c - 1) || !solid(r, c + 1)
+            html += `<span class="${rim ? "o" : v > 0.55 ? "d" : "e"}">${ch}</span>`
           } else html += mist.has(k) ? `<span class="m">${mist.get(k)}</span>` : " "
         }
         html += "\n"
@@ -188,6 +201,14 @@ const ways = [
   }
   .nf-q :global(.e) {
     color: var(--sky-violet-dim);
+  }
+  /* the silhouette, in white with its own glow */
+  .nf-q :global(.o) {
+    color: #f4f2ff;
+    text-shadow:
+      0 0 4px rgba(255, 255, 255, 0.95),
+      0 0 10px rgba(255, 255, 255, 0.6),
+      0 0 22px rgba(200, 190, 255, 0.45);
   }
   .nf-q :global(.m) {
     color: var(--sky-faint);
