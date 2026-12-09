@@ -119,8 +119,9 @@ const ways = [
       }
     }
     const L = [-0.45, -0.35, 0.82] // light from the upper left, toward the viewer
-    // The viewpoint follows the mouse: above the mark you look down on it, below it you look
-    // up, and to either side its axis tips toward the cursor. Without a mouse it is seen from a little above.
+    // The mark tilts toward the mouse: with the cursor above, its face turns up (you see its
+    // underside); below, its face turns down (you see its top); to either side its axis leans away.
+    // Without a mouse it is seen from a little above.
     const TILT = -0.3 // radians
     let tilt = TILT, lean = 0, wantTilt = TILT, wantLean = 0
     addEventListener("pointermove", (e) => {
@@ -128,8 +129,8 @@ const ways = [
       const b = pre.getBoundingClientRect()
       const dy = (e.clientY - (b.top + b.height / 2)) / innerHeight
       const dx = (e.clientX - (b.left + b.width / 2)) / innerWidth
-      wantTilt = Math.max(-0.75, Math.min(0.75, dy * 1.6))
-      wantLean = Math.max(-0.45, Math.min(0.45, dx * 1.1))
+      wantTilt = Math.max(-0.75, Math.min(0.75, -dy * 1.6))
+      wantLean = Math.max(-0.45, Math.min(0.45, -dx * 1.1))
     })
     document.documentElement.addEventListener("mouseleave", () => { wantTilt = TILT; wantLean = 0 })
     const FOCAL = 46 // distance to the eye, in character widths: smaller is stronger perspective
