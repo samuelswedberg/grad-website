@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a0c0f"/>
-  <g fill="none" stroke="#a892ec" stroke-width="7" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M22 56V11l20 12"/>
-    <path d="M22 28l20 12"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0a0c0f"/>
+  <path fill="#a892ec" fill-rule="evenodd" d="
+    M36 226 Q52 196 96 180 L152 158 L198 136 L240 144 L266 178 L342 230
+    L404 296 L462 388 L424 384 L480 446 L404 434 L338 404 L306 408 L306 440 L326 452 L288 452 L286 410
+    L264 410 L268 440 L288 452 L250 452 L248 404 L228 396 L190 334
+    L176 304 L158 300 L168 286 L150 276 L162 262 L148 250 L160 238 L150 228 L104 224 Z
+    M192 174 a12 12 0 1 0 0.1 0 Z
+    M286 268 L432 372 L420 378 Z
+    M268 306 L404 392 L392 398 Z"/>
+  <rect x="190" y="452" width="170" height="16" rx="4" fill="#a892ec"/>
 </svg>
