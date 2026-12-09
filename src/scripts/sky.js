@@ -116,6 +116,8 @@ for (const fig of document.querySelectorAll("[data-ascii]")) {
   const pre = document.createElement("pre")
   pre.className = "sky-ascii"
   pre.setAttribute("aria-hidden", "true")
+  const text = document.createElement("span") // measured and stretched to fill the box exactly
+  pre.append(text)
   area.append(pre)
   const COLS = 96
   let rows = 0
@@ -149,18 +151,24 @@ for (const fig of document.querySelectorAll("[data-ascii]")) {
       }
       out += "\n"
     }
-    pre.textContent = out
+    text.textContent = out
     fit()
   }
+  // Fonts differ in how wide a character is (and browsers may clamp tiny sizes), so set a
+  // nominal size, measure what was actually drawn, then scale it to the box on both axes.
   const fit = () => {
-    const box = area.getBoundingClientRect()
     if (!rows) return
-    pre.style.fontSize = `${box.width / COLS / 0.6}px`
-    pre.style.lineHeight = `${box.height / rows}px`
+    const w = area.clientWidth, h = area.clientHeight
+    text.style.transform = ""
+    pre.style.fontSize = `${w / COLS / 0.6}px`
+    pre.style.lineHeight = `${h / rows}px`
+    const tw = text.offsetWidth, th = text.offsetHeight
+    if (tw && th) text.style.transform = `scale(${w / tw}, ${h / th})`
   }
   if (img.complete) build()
   else img.addEventListener("load", build, { once: true })
   new ResizeObserver(fit).observe(area)
+  document.fonts?.ready.then(fit)
   fig.addEventListener("click", () => fig.classList.toggle("sky-ascii-photo"))
 }
 
