@@ -8,12 +8,15 @@ interface Props {
   title: string
   description?: string
   immersive?: boolean
+  /** no CRT overlay, header or footer: the page draws everything itself */
+  bare?: boolean
 }
 
 const {
   title,
   description = "Computer engineering portfolio featuring embedded systems, hardware prototypes, firmware, and product-focused engineering work.",
   immersive = false,
+  bare = false,
 } = Astro.props
 ---
 
@@ -32,6 +35,9 @@ const {
     />
   </head>
   <body class="bg-[var(--color-canvas)] text-white">
+    {bare ? (
+      <main><slot /></main>
+    ) : (
     <div class="crt-screen">
       <div class="crt-scanlines" aria-hidden="true"></div>
       <div class="crt-noise" aria-hidden="true"></div>
@@ -43,5 +49,6 @@ const {
       </main>
       {!immersive && <SiteFooter />}
     </div>
+    )}
   </body>
 </html>

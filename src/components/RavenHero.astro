@@ -1,0 +1,76 @@
+---
+// Landing hero: Odin's ravens, mist, runes and an aurora, drawn as ASCII by src/scripts/raven-hero.js.
+// The heading and links are real HTML, so the page reads and works before (or without) the script;
+// once the canvas is running it draws them itself and the links sit invisibly on top for input.
+interface Props {
+  links: { label: string; href: string }[]
+}
+
+const { links } = Astro.props
+---
+
+<div class="raven">
+  <canvas id="raven-canvas" aria-hidden="true"></canvas>
+  <h1 class="raven-sr">Samuel Swedberg</h1>
+  <nav id="raven-nav" aria-label="Portfolio">
+    {links.map((l) => <a class="raven-hit" href={l.href}>{l.label}</a>)}
+  </nav>
+</div>
+
+<script src="../scripts/raven-hero.js"></script>
+
+<style is:global>
+  html:has(.raven),
+  html:has(.raven) body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #0a0c0f;
+    color: #dfe2e0;
+  }
+  .raven {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+  }
+  .raven canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .raven-hit {
+    position: absolute;
+    display: block;
+    color: transparent;
+    text-decoration: none;
+    font: 12px monospace;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .raven-hit:focus-visible {
+    outline: none;
+  }
+  .raven-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* before the script runs, or without WebGL2: plain readable text */
+  html:not(.live) .raven-sr {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin: 24px;
+    font: 600 28px monospace;
+    letter-spacing: 0.08em;
+  }
+  html:not(.live) .raven-hit {
+    position: static;
+    color: #dfe2e0;
+    margin: 10px 24px;
+    font: 20px monospace;
+  }
+</style>
