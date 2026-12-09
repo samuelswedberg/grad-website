@@ -19,9 +19,11 @@ export type ProjectEntry = {
   outcome: string[]
   bullets?: string[]
   metrics?: ProjectMetric[]
-  gallery?: { src: string; alt: string }[]
+  gallery?: { src: string; alt: string; wide?: boolean }[]
   heroImage?: string
   heroAlt?: string
+  /** shown next to the role, e.g. "In progress" */
+  status?: string
   /** shown first on the projects list, in gold */
   featured?: boolean
   links?: { label: string; href: string }[]
@@ -185,8 +187,7 @@ const entries: ProjectEntry[] = [
     gallery: [
       { src: "/media/shadowbox-jigs.jpg", alt: "CAD model of the four poster jigs over the poster" },
       { src: "/media/shadowbox-jig-tabs.jpg", alt: "Close-up of the dovetail tabs joining two jigs" },
-      { src: "/media/shadowbox-terrain.jpg", alt: "Shaded-relief terrain tile preview for a 100-mile course" },
-      { src: "/media/shadowbox-poster.jpg", alt: "Full shadow box poster" }
+      { src: "/media/shadowbox-terrain.jpg", alt: "Shaded-relief terrain tile preview for a 100-mile course" }
     ]
   },
   {
@@ -194,7 +195,8 @@ const entries: ProjectEntry[] = [
     title: "Sleipnir",
     subtitle: "Phone control & telemetry for my car",
     year: "2026",
-    role: "In progress",
+    role: "Designer & Engineer",
+    status: "In progress (bench-tested; car install and PCB next)",
     tags: ["ESP32", "C / ESP-IDF", "LTE-M", "MQTT", "Home Assistant", "KiCad", "CAN / GMLAN"],
     description:
       "A Tesla-style phone widget for a 2014 Chevy Equinox: remote start, lock and unlock from anywhere, with fuel, coolant temperature, battery voltage and location, over a cellular link I built from the board up.",
@@ -231,9 +233,9 @@ const entries: ProjectEntry[] = [
       "Custom carrier PCB in KiCad: ESP32, LTE-M/GPS modem, CAN and Viper I/O."
     ],
     gallery: [
-      { src: "/media/sleipnir-widget-parked.png", alt: "Widget showing the car parked and off" },
+      { src: "/media/sleipnir-widget-parked.png", alt: "Widget showing the car parked and off", wide: true },
       { src: "/media/sleipnir-pcb.png", alt: "Carrier PCB layout in progress" },
-      { src: "/media/sleipnir-schematic.png", alt: "Carrier board schematic" }
+      { src: "/media/sleipnir-schematic.png", alt: "Carrier board schematic", wide: true }
     ]
   },
   {
@@ -276,8 +278,8 @@ const entries: ProjectEntry[] = [
       "Full, Card and Strip sizes, always on top."
     ],
     gallery: [
-      { src: "/media/ferric-card.png", alt: "Ferric in Card size" },
-      { src: "/media/ferric-strip.png", alt: "Ferric in Strip size" }
+      { src: "/media/ferric-card.png", alt: "Ferric in Card size", wide: true },
+      { src: "/media/ferric-strip.png", alt: "Ferric in Strip size", wide: true }
     ]
   },
   {

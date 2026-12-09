@@ -40,6 +40,12 @@ const RULE = "─".repeat(240)
                 {project.subtitle}
                 <span class="pj-sep" aria-hidden="true">·</span>
                 {project.role}
+                {project.status && (
+                  <>
+                    <span class="pj-sep" aria-hidden="true">·</span>
+                    <span class="pj-status">{project.status.split(" (")[0]}</span>
+                  </>
+                )}
               </p>
               <p class="pj-desc">{project.description}</p>
               <ul class="pj-tags" aria-label="Built with">
@@ -214,6 +220,9 @@ const RULE = "─".repeat(240)
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+  .pj-status {
+    color: var(--sky-green);
   }
   .pj-sep {
     margin: 0 0.5em;
