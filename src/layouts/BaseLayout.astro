@@ -4,12 +4,21 @@ import "../styles/globals.css"
 interface Props {
   title: string
   description?: string
+  /** preview image for shared links, a path under public/ */
+  image?: string
 }
 
 const {
   title,
-  description = "Computer engineering portfolio featuring embedded systems, hardware prototypes, firmware, and product-focused engineering work.",
+  description = "Automation, embedded and software engineer. PLC programming and robotics commissioning, firmware, hardware prototypes and AI projects.",
+  image = "/og.png",
 } = Astro.props
+
+// Link previews need absolute URLs. Set `site` in astro.config.mjs to the live domain;
+// until then they fall back to whatever host served the page.
+const base = Astro.site ?? Astro.url
+const pageUrl = new URL(Astro.url.pathname, base).href
+const imageUrl = new URL(image, base).href
 ---
 
 <!doctype html>
@@ -19,6 +28,22 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0c0f" />
+
+    <!-- link previews (LinkedIn, Slack, Discord, iMessage, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Samuel Swedberg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Samuel Swedberg: automation, embedded and software engineer, with an ASCII-art portrait" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
   </head>
   <body>
     <slot />
