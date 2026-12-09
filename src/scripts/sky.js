@@ -149,13 +149,28 @@ for (const fig of document.querySelectorAll("[data-ascii]")) {
     for (let r = 0; r < 3; r++) for (const col of [0, 1, 2, COLS - 3, COLS - 2, COLS - 1]) corner.push((r * COLS + col) * 4)
     const bg = [0, 1, 2].map(k => corner.map(i => d[i + k]).sort((a, b) => a - b)[corner.length >> 1])
     const away = i => Math.hypot(d[i * 4] - bg[0], d[i * 4 + 1] - bg[1], d[i * 4 + 2] - bg[2]) / 255
+    const span = Math.max(0.01, hi - lo)
+    const tBg = ((0.3 * bg[0] + 0.59 * bg[1] + 0.11 * bg[2]) / 255 - lo) / span
+    // local average, so curls can be drawn from their highlights and shadows
+    const near = new Float32Array(COLS * rows)
+    for (let r = 0; r < rows; r++) for (let col = 0; col < COLS; col++) {
+      let s = 0, n = 0
+      for (let dr = -1; dr <= 1; dr++) for (let dc = -2; dc <= 2; dc++) {
+        const rr = r + dr, cc = col + dc
+        if (rr < 0 || cc < 0 || rr >= rows || cc >= COLS) continue
+        s += lum[rr * COLS + cc]; n++
+      }
+      near[r * COLS + col] = s / n
+    }
     let out = ""
     for (let r = 0; r < rows; r++) {
       for (let col = 0; col < COLS; col++) {
         const i = r * COLS + col
-        const t = (lum[i] - lo) / Math.max(0.01, hi - lo)
-        const dark = 1 - smooth(0.12, 0.3, t) // only dark areas use the colour cue; the face keeps its shading
-        const v = Math.max(smooth(0.2, 1, t), 0.5 * dark * smooth(0.025, 0.14, away(i)))
+        const t = (lum[i] - lo) / span
+        // hair: colour unlike the backdrop and no brighter than it (skin shadows are brighter, so the face is left alone)
+        const hair = smooth(0.025, 0.12, away(i)) * (1 - smooth(tBg + 0.03, tBg + 0.12, t))
+        const strand = Math.min(0.8, Math.max(0.06, 0.36 + 8 * (lum[i] - near[i]) / span))
+        const v = Math.max(smooth(0.2, 1, t), hair * strand)
         out += RAMP[Math.min(RAMP.length - 1, Math.floor(Math.pow(v, 0.85) * RAMP.length))]
       }
       out += "\n"
