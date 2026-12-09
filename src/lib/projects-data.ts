@@ -184,7 +184,7 @@ const entries: ProjectEntry[] = [
       "Second build underway for a friend's Lean Horse 100 ultramarathon."
     ],
     gallery: [
-      { src: "/media/shadowbox-terrain.jpg", alt: "Shaded-relief terrain tile preview for the Lean Horse 100 course, in progress" }
+      { src: "/media/shadowbox-terrain.webp", alt: "Shaded-relief terrain tile preview for the Lean Horse 100 course, in progress" }
     ]
   },
   {
@@ -231,8 +231,8 @@ const entries: ProjectEntry[] = [
     ],
     gallery: [
       { src: "/media/sleipnir-widget-parked.png", alt: "Widget showing the car parked and off", wide: true },
-      { src: "/media/sleipnir-pcb.png", alt: "Carrier PCB layout in progress" },
-      { src: "/media/sleipnir-schematic.png", alt: "Carrier board schematic", wide: true }
+      { src: "/media/sleipnir-pcb.webp", alt: "Carrier PCB layout in progress" },
+      { src: "/media/sleipnir-schematic.webp", alt: "Carrier board schematic", wide: true }
     ]
   },
   {

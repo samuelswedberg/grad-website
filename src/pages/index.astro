@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro"
 import RavenHero from "../components/RavenHero.astro"
+import { siteLinks } from "../lib/site-data"
 ---
 
 <BaseLayout title="Samuel Swedberg | Embedded Systems Portfolio">
@@ -9,6 +10,7 @@ import RavenHero from "../components/RavenHero.astro"
       { label: "Projects", href: "/projects" },
       { label: "Sim System", href: "/projects/sim-racing-system" },
       { label: "About", href: "/about" },
+      { label: "Contact", href: siteLinks.linkedin, external: true },
     ]}
   />
 </BaseLayout>

@@ -32,8 +32,8 @@ export const projects: Project[] = [
     summary:
       "A custom steering wheel, wheelbase, and pedal system built for racing simulators, with force feedback, telemetry, and embedded firmware designed from the ground up.",
     eyebrow: "Embedded systems / mechanical design / product engineering",
-    coverImage: "/media/sim-wheel.png",
-    heroImage: "/media/sdposter.jpg",
+    coverImage: "/media/sim-wheel.webp",
+    heroImage: "/media/sdposter.webp",
     status: "Lead Engineer",
     stack: ["STM32", "FreeRTOS", "CANBUS / USB", "CUSTOM PCB", "CAD", "3D Printing"],
     links: [
@@ -52,19 +52,19 @@ export const projects: Project[] = [
       "USB game controller support for use with Windows racing titles"
     ],
     gallery: [
-      { src: "/media/sim-wheel.png", alt: "Sim racing system overview" },
-      { src: "/media/inside.png", alt: "Internal wheelbase assembly" },
-      { src: "/media/pcbwb.png", alt: "Wheelbase PCB" },
-      { src: "/media/pcbsw.png", alt: "Steering wheel PCB" },
-      { src: "/media/pcbpdl.png", alt: "Pedal PCB" },
-      { src: "/media/cad.png", alt: "CAD render" },
-      { src: "/media/sim-photo-1.png", alt: "Final assembled system" },
-      { src: "/media/sim-photo-2.png", alt: "Steering wheel front view" },
-      { src: "/media/sim-photo-3.png", alt: "Steering wheel rear view" },
-      { src: "/media/sim-photo-4.png", alt: "Wheelbase assembly" },
-      { src: "/media/sim-photo-5.png", alt: "Pedal set" },
-      { src: "/media/sim-photo-6.png", alt: "Full system setup" },
-      { src: "/media/sim-photo-7.png", alt: "System in use" }
+      { src: "/media/sim-wheel.webp", alt: "Sim racing system overview" },
+      { src: "/media/inside.webp", alt: "Internal wheelbase assembly" },
+      { src: "/media/pcbwb.webp", alt: "Wheelbase PCB" },
+      { src: "/media/pcbsw.webp", alt: "Steering wheel PCB" },
+      { src: "/media/pcbpdl.webp", alt: "Pedal PCB" },
+      { src: "/media/cad.webp", alt: "CAD render" },
+      { src: "/media/sim-photo-1.webp", alt: "Final assembled system" },
+      { src: "/media/sim-photo-2.webp", alt: "Steering wheel front view" },
+      { src: "/media/sim-photo-3.webp", alt: "Steering wheel rear view" },
+      { src: "/media/sim-photo-4.webp", alt: "Wheelbase assembly" },
+      { src: "/media/sim-photo-5.webp", alt: "Pedal set" },
+      { src: "/media/sim-photo-6.webp", alt: "Full system setup" },
+      { src: "/media/sim-photo-7.webp", alt: "System in use" }
     ],
     technicalNotes: [
       "The wheelbase acts as the central hub, handling force feedback, USB communication, and inter-device messaging.",

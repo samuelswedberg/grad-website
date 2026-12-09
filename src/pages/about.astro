@@ -134,10 +134,10 @@ const races = [
 // still to come, in the order they'll be raced (shown newest first, above the completed ones)
 const planned = [
   { name: "Fargo Half Marathon", date: "2027", result: "13.1 mi" },
-  { name: "Perham Triathlon", date: "2027", result: "Triathlon" },
-  { name: "Hoot Lake Triathlon", date: "2027", result: "Triathlon · Fergus Falls" },
+  { name: "Perham Triathlon", date: "2027", result: "Sprint triathlon" },
+  { name: "Hoot Lake Triathlon", date: "2027", result: "Sprint triathlon · Fergus Falls" },
   { name: "Twin Cities Marathon", date: "2027", result: "26.2 mi · Minneapolis to St. Paul" },
-  { name: "Perham Triathlon", date: "2028", result: "Triathlon" },
+  { name: "Perham Triathlon", date: "2028", result: "Sprint triathlon" },
   {
     name: "IRONMAN Wisconsin",
     date: "2028",
@@ -152,7 +152,7 @@ const planned = [
   <SkyPage current="about">
     <section class="ab-hero">
       <figure class="ab-portrait sky-frame" data-ascii="1.35" data-reveal style="--i:3">
-        <div class="ab-photo"><img src="/media/upscaledlinkedin.png" alt="Portrait of Samuel Swedberg" /></div>
+        <div class="ab-photo"><img src="/media/upscaledlinkedin.webp" alt="Portrait of Samuel Swedberg" /></div>
       </figure>
 
       <div class="ab-intro">
@@ -228,7 +228,7 @@ const planned = [
       ))}
     </section>
 
-    <section class="ab-section" data-reveal style="--i:9">
+    <section class="ab-section" id="contact" data-reveal style="--i:9">
       <h2 class="sky-h2"><span class="sky-h2-num">05</span>Get in Touch</h2>
       <ul class="ab-contact">
         {contact.map((c) => (
@@ -569,7 +569,6 @@ const planned = [
   }
   .ab-planned {
     border-left: 1px dotted var(--sky-violet-dim);
-    opacity: 0.85;
   }
   .ab-planned li:last-child {
     margin-bottom: 0;
@@ -587,7 +586,7 @@ const planned = [
     left: calc(-0.32em);
     padding: 0 0.6em 0 0.2em;
     background: var(--sky-bg);
-    color: var(--sky-violet-dim);
+    color: #8676b8;
     font-size: 12px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -597,7 +596,7 @@ const planned = [
   }
   .ab-planned li::before {
     content: "o";
-    color: var(--sky-violet-dim);
+    color: #8676b8;
   }
   .ab-planned h3 {
     color: var(--sky-text);
@@ -606,7 +605,7 @@ const planned = [
     color: var(--sky-dim);
   }
   .ab-plan-tag {
-    color: var(--sky-violet-dim);
+    color: #8676b8;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     font-size: 0.85em;

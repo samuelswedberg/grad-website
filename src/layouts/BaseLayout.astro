@@ -35,6 +35,11 @@ const imageUrl = new URL(image, base).href
     <meta property="og:site_name" content="Samuel Swedberg" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={pageUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />

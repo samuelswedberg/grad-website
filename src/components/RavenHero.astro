@@ -3,7 +3,7 @@
 // The heading and links are real HTML, so the page reads and works before (or without) the script;
 // once the canvas is running it draws them itself and the links sit invisibly on top for input.
 interface Props {
-  links: { label: string; href: string }[]
+  links: { label: string; href: string; external?: boolean }[]
 }
 
 const { links } = Astro.props
@@ -13,7 +13,7 @@ const { links } = Astro.props
   <canvas id="raven-canvas" aria-hidden="true"></canvas>
   <h1 class="raven-sr">Samuel Swedberg</h1>
   <nav id="raven-nav" aria-label="Portfolio">
-    {links.map((l) => <a class="raven-hit" href={l.href}>{l.label}</a>)}
+    {links.map((l) => <a class="raven-hit" href={l.href} {...(l.external ? { target: "_blank", rel: "noreferrer" } : {})}>{l.label}</a>)}
   </nav>
 </main>
 

@@ -595,7 +595,7 @@ anchors.forEach((a,i)=>{
   a.addEventListener('pointerenter',on);a.addEventListener('pointerleave',off);a.addEventListener('focus',on);a.addEventListener('blur',off);
 });
 anchors.forEach(a=>a.addEventListener('click',e=>{
-  if(reduced||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;   // new-tab clicks go straight through
+  if(reduced||a.target==='_blank'||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;   // new-tab clicks go straight through
   e.preventDefault();if(leaveAt!==null)return;
   leaveAt=age;setTimeout(()=>{location.href=a.href;},950);
 }));
