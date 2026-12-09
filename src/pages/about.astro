@@ -68,6 +68,19 @@ const toolRows = [
     "APIs & Backends",
     "Self-Hosting & DevOps",
   ],
+  // hands-on: years in the Scheels service shop, plus the build side of the projects
+  [
+    "Mechanical Assembly",
+    "Bicycle Mechanics",
+    "Ski & Snowboard Tuning",
+    "Equipment Repair",
+    "Troubleshooting",
+    "Preventive Maintenance",
+    "Soldering & Wiring",
+    "Hand & Power Tools",
+    "Rapid Prototyping",
+    "Training & Mentoring",
+  ],
 ]
 const contact = [
   { label: "GitHub", href: siteLinks.github, external: true },
@@ -204,7 +217,7 @@ const planned = [
     <section class="ab-section" data-reveal style="--i:8">
       <h2 class="sky-h2"><span class="sky-h2-num">04</span>Toolkit</h2>
       {toolRows.map((row, r) => (
-        <div class:list={["ab-ticker", r === 1 && "ab-ticker-rev"]}>
+        <div class:list={["ab-ticker", r === 1 && "ab-ticker-rev", r === 2 && "ab-ticker-hands"]}>
           <ul class="sky-tags ab-track">
             {row.map((t) => <li>{t}</li>)}
           </ul>
@@ -461,6 +474,10 @@ const planned = [
     color: var(--sky-violet);
     animation-direction: reverse;
     animation-duration: 46s;
+  }
+  .ab-ticker-hands .ab-track {
+    color: #e2b955;
+    animation-duration: 52s;
   }
   .ab-ticker:hover .ab-track {
     animation-play-state: paused;
