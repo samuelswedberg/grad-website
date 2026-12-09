@@ -13,7 +13,7 @@ const experience = [
     type: "Full-time",
     years: "Jun 2025 - Present",
     description:
-      "Working on industrial automation systems in a pharmaceutical manufacturing environment with an emphasis on programmable logic controller programming, system integration, and reliable plant-floor execution."
+      "Working on industrial automation systems in a pharmaceutical manufacturing environment with an emphasis on programmable logic controller programming, system integration, international commissioning, and reliable plant-floor execution."
   },
   {
     title: "Electrical Engineering Intern",
@@ -54,7 +54,7 @@ const contact = [
   <SkyPage current="about">
     <section class="ab-hero">
       <figure class="ab-portrait sky-frame" data-ascii="1.35" data-reveal style="--i:3">
-        <img src="/media/upscaledlinkedin.png" alt="Portrait of Samuel Swedberg" />
+        <div class="ab-photo"><img src="/media/upscaledlinkedin.png" alt="Portrait of Samuel Swedberg" /></div>
       </figure>
 
       <div class="ab-intro">
@@ -161,6 +161,12 @@ const contact = [
     overflow: hidden;
     cursor: pointer;
   }
+  /* the photo and its character version share this box, inside the frame's corner marks */
+  .ab-photo {
+    position: absolute;
+    inset: 10px;
+    overflow: hidden;
+  }
   .ab-portrait img {
     display: block;
     width: 100%;
@@ -173,7 +179,7 @@ const contact = [
   /* once the script has drawn the portrait in characters, the photo waits underneath */
   :global(.sky-ascii) {
     position: absolute;
-    inset: 10px;
+    inset: 0;
     margin: 0;
     overflow: hidden;
     color: var(--sky-violet);

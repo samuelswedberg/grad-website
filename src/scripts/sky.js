@@ -112,14 +112,15 @@ if (toc.length) {
 const RAMP = " .:-=+*#%@"
 for (const fig of document.querySelectorAll("[data-ascii]")) {
   const img = fig.querySelector("img")
+  const area = img.parentElement // the box the photo fills; the characters fill the same box
   const pre = document.createElement("pre")
   pre.className = "sky-ascii"
   pre.setAttribute("aria-hidden", "true")
-  fig.append(pre)
+  area.append(pre)
   const COLS = 96
   let rows = 0
   const build = () => {
-    const box = fig.getBoundingClientRect()
+    const box = area.getBoundingClientRect()
     if (!box.width || !img.naturalWidth) return
     rows = Math.round(COLS * (box.height / box.width) * 0.5) // a character cell is about twice as tall as wide
     const c = document.createElement("canvas")
@@ -152,14 +153,14 @@ for (const fig of document.querySelectorAll("[data-ascii]")) {
     fit()
   }
   const fit = () => {
-    const box = fig.getBoundingClientRect()
+    const box = area.getBoundingClientRect()
     if (!rows) return
     pre.style.fontSize = `${box.width / COLS / 0.6}px`
     pre.style.lineHeight = `${box.height / rows}px`
   }
   if (img.complete) build()
   else img.addEventListener("load", build, { once: true })
-  new ResizeObserver(fit).observe(fig)
+  new ResizeObserver(fit).observe(area)
   fig.addEventListener("click", () => fig.classList.toggle("sky-ascii-photo"))
 }
 
