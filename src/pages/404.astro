@@ -119,8 +119,19 @@ const ways = [
       }
     }
     const L = [-0.45, -0.35, 0.82] // light from the upper left, toward the viewer
-    const TILT = -0.3 // looking down on it a little (radians)
-    const ct = Math.cos(TILT), st = Math.sin(TILT)
+    // The viewpoint follows the mouse: above the mark you look down on it, below it you look
+    // up, and to either side its axis tips toward the cursor. Without a mouse it is seen from a little above.
+    const TILT = -0.3 // radians
+    let tilt = TILT, lean = 0, wantTilt = TILT, wantLean = 0
+    addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return
+      const b = pre.getBoundingClientRect()
+      const dy = (e.clientY - (b.top + b.height / 2)) / innerHeight
+      const dx = (e.clientX - (b.left + b.width / 2)) / innerWidth
+      wantTilt = Math.max(-0.75, Math.min(0.75, dy * 1.6))
+      wantLean = Math.max(-0.45, Math.min(0.45, dx * 1.1))
+    })
+    document.documentElement.addEventListener("mouseleave", () => { wantTilt = TILT; wantLean = 0 })
     const FOCAL = 46 // distance to the eye, in character widths: smaller is stronger perspective
     const lum = new Float32Array(ROWS * COLS), zb = new Float32Array(ROWS * COLS)
     // stray mist that stays put while the mark turns
@@ -135,21 +146,27 @@ const ways = [
       requestAnimationFrame(frame)
       if (t - last < 45) return
       last = t
+      tilt += (wantTilt - tilt) * 0.12; lean += (wantLean - lean) * 0.12
+      const ct = Math.cos(tilt), st = Math.sin(tilt)
+      const cl = Math.cos(lean), sl = Math.sin(lean)
       const a = t / 1400, ca = Math.cos(a), sa = Math.sin(a)
       lum.fill(0); zb.fill(-1e9)
       for (let i = 0; i < pts.length; i += 6) {
         // turn about the upright axis, then tip toward the viewer
         const x = pts[i] * ca + pts[i + 2] * sa, z1 = -pts[i] * sa + pts[i + 2] * ca
-        const y = pts[i + 1] * ct - z1 * st, z = pts[i + 1] * st + z1 * ct
+        const y1 = pts[i + 1] * ct - z1 * st, z = pts[i + 1] * st + z1 * ct
+        // tip the axis sideways
+        const x2 = x * cl - y1 * sl, y = x * sl + y1 * cl
         const p = FOCAL / (FOCAL - z)
-        const col = Math.floor(x * p + cx), row = Math.floor((y * p) / ASPECT + cy)
+        const col = Math.floor(x2 * p + cx), row = Math.floor((y * p) / ASPECT + cy)
         if (col < 0 || row < 0 || col >= COLS || row >= ROWS) continue
         const k = row * COLS + col
         if (z <= zb[k]) continue
         zb[k] = z
         const nx = pts[i + 3] * ca + pts[i + 5] * sa, nz1 = -pts[i + 3] * sa + pts[i + 5] * ca
-        const ny = pts[i + 4] * ct - nz1 * st, nz = pts[i + 4] * st + nz1 * ct
-        lum[k] = 0.12 + 0.82 * Math.max(0, nx * L[0] + ny * L[1] + nz * L[2]) + grain[k]
+        const ny1 = pts[i + 4] * ct - nz1 * st, nz = pts[i + 4] * st + nz1 * ct
+        const nx2 = nx * cl - ny1 * sl, ny = nx * sl + ny1 * cl
+        lum[k] = 0.12 + 0.82 * Math.max(0, nx2 * L[0] + ny * L[1] + nz * L[2]) + grain[k]
       }
       const solid = (r, c) => r >= 0 && c >= 0 && r < ROWS && c < COLS && zb[r * COLS + c] > -1e9
       let html = ""
