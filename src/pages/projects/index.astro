@@ -25,9 +25,10 @@ const RULE = "─".repeat(240)
 
     <ol class="pj-list">
       {projects.map((project, i) => (
-        <li data-reveal style={`--i:${5 + i}`}>
+        <li data-reveal style={`--i:${5 + i}`} class:list={[project.featured && "pj-featured"]}>
           <div class="pj-rule" aria-hidden="true">{RULE}</div>
           <a class="pj-item" href={`/projects/${project.id}`}>
+            {project.featured && <p class="pj-flag"><span aria-hidden="true">★</span> featured</p>}
             <div class="pj-head">
               <span class="pj-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <span class="pj-mark" aria-hidden="true">&gt;</span>
@@ -88,6 +89,59 @@ const RULE = "─".repeat(240)
     margin: 32px 0 0;
     max-width: 58ch;
     font-size: 16px;
+  }
+
+  /* ---------- the featured project, in gold ---------- */
+  .pj-featured {
+    --gold: #e2b955;
+    --gold-dim: #8a7034;
+  }
+  .pj-featured .pj-item {
+    position: relative;
+  }
+  .pj-featured .pj-item::before {
+    /* a soft gold haze behind the entry */
+    content: "";
+    position: absolute;
+    inset: 0 -24px;
+    background: radial-gradient(ellipse 60% 70% at 22% 40%, rgba(226, 185, 85, 0.09), transparent 70%);
+    pointer-events: none;
+  }
+  .pj-flag {
+    grid-column: 1 / -1;
+    margin: 0 0 -14px;
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .pj-flag::before {
+    content: "// ";
+    color: var(--gold-dim);
+  }
+  .pj-list > li.pj-featured .pj-rule {
+    color: var(--gold-dim);
+  }
+  .pj-featured .pj-num,
+  .pj-featured .pj-mark,
+  .pj-featured .pj-item:hover .pj-num,
+  .pj-featured .pj-item:focus-visible .pj-num {
+    color: var(--gold);
+  }
+  .pj-featured .pj-name {
+    color: var(--gold);
+    text-shadow: 0 0 28px rgba(226, 185, 85, 0.35);
+  }
+  .pj-featured .pj-item:hover .pj-name,
+  .pj-featured .pj-item:focus-visible .pj-name {
+    text-shadow: 0 0 34px rgba(226, 185, 85, 0.6);
+  }
+  .pj-featured .pj-tags {
+    color: var(--gold);
+  }
+  .pj-featured .pj-item:hover .pj-open,
+  .pj-featured .pj-item:focus-visible .pj-open {
+    color: var(--gold);
   }
 
   .pj-list {

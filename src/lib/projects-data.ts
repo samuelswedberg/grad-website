@@ -22,13 +22,15 @@ export type ProjectEntry = {
   gallery?: { src: string; alt: string }[]
   heroImage?: string
   heroAlt?: string
+  /** shown first on the projects list, in gold */
+  featured?: boolean
   links?: { label: string; href: string }[]
   cta?: { label: string; href: string; description: string }
 }
 
 const simRacingProject = portfolioProjects[0]
 
-export const projects: ProjectEntry[] = [
+const entries: ProjectEntry[] = [
   {
     id: "goodevening",
     title: "GoodEvening.tv",
@@ -107,6 +109,7 @@ export const projects: ProjectEntry[] = [
   // },
   {
     id: simRacingProject.slug,
+    featured: true,
     title: simRacingProject.title,
     subtitle: simRacingProject.eyebrow,
     year: "2024–2025",
@@ -315,6 +318,10 @@ export const projects: ProjectEntry[] = [
     ]
   },
 ]
+
+// The order the projects list shows them in (and the "next project" chain follows).
+const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "goodevening"]
+export const projects: ProjectEntry[] = ORDER.map((id) => entries.find((p) => p.id === id)!).filter(Boolean)
 
 export const sectionLinks = [
   { id: "overview", label: "01. Overview" },
