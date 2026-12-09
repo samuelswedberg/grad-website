@@ -38,6 +38,9 @@ function scramble(t, p) {
     if (c === " ") { out += " "; continue }
     const at = (i / Math.max(1, text.length)) * 0.65 + hash(i, seed) * 0.35
     out += at < p ? c : glyph()
+    // glyphs like "-" and "/" are line-break points; a word joiner keeps each word whole, so a long
+    // heading wraps where the finished text does instead of jumping around while it scrambles
+    if (i + 1 < text.length && text[i + 1] !== " ") out += "\u2060"
   }
   t.el.textContent = out
 }

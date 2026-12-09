@@ -4,6 +4,8 @@ import SkyPage from "../../components/SkyPage.astro"
 import SkyFooter from "../../components/SkyFooter.astro"
 import RuneText from "../../components/RuneText.astro"
 import { projects, sectionLinks } from "@/lib/projects-data"
+import sharp from "sharp"
+import path from "node:path"
 
 export function getStaticPaths() {
   return projects.map((project, index) => ({
@@ -18,6 +20,14 @@ export function getStaticPaths() {
 
 const { project, index, nextProject } = Astro.props
 const num = (n: number) => String(n).padStart(2, "0")
+
+// real pixel sizes, so the browser reserves each image's space before it loads (no layout shift)
+const dims = async (src: string) => {
+  const m = await sharp(path.join(process.cwd(), "public", src)).metadata()
+  return { width: m.width, height: m.height }
+}
+const heroDims = project.heroImage ? await dims(project.heroImage) : {}
+const galleryDims = await Promise.all((project.gallery ?? []).map((g) => dims(g.src)))
 
 // section labels in the data look like "01. Overview"; keep the words, number them here
 const sections = [
@@ -62,7 +72,7 @@ const meta = [
 
     {project.heroImage ? (
       <figure class="pd-hero-img sky-frame" data-reveal style="--i:6">
-        <img src={project.heroImage} alt={project.heroAlt ?? `${project.title}, project poster`} />
+        <img src={project.heroImage} alt={project.heroAlt ?? `${project.title}, project poster`} {...heroDims} fetchpriority="high" />
       </figure>
     ) : project.cta ? (
       <a class="pd-cta sky-frame" href={project.cta.href} target="_blank" rel="noreferrer" data-reveal style="--i:6">
@@ -150,10 +160,10 @@ const meta = [
           <section id="gallery">
             <h2 class="sky-h2"><span class="sky-h2-num">05</span>Gallery</h2>
             <ul class="pd-gallery">
-              {project.gallery.map((img) => (
+              {project.gallery.map((img, i) => (
                 <li class:list={[img.wide && "pd-wide"]}>
                   <a href={img.src} target="_blank" rel="noreferrer" class="sky-frame">
-                    <img src={img.src} alt={img.alt} loading="lazy" />
+                    <img src={img.src} alt={img.alt} loading="lazy" decoding="async" {...galleryDims[i]} />
                   </a>
                 </li>
               ))}
