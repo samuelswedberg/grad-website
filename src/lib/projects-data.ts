@@ -319,7 +319,7 @@ const entries: ProjectEntry[] = [
 ]
 
 // The order the projects list shows them in (and the "next project" chain follows).
-const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "forge", "goodevening"]
+const ORDER = ["sim-racing-system", "shadow-box", "sleipnir", "ferric", "aeolus", "goodevening", "forge"]
 export const projects: ProjectEntry[] = ORDER.map((id) => entries.find((p) => p.id === id)!).filter(Boolean)
 
 export const sectionLinks = [
